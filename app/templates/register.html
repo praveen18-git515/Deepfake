@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account — FalsifyX Detection Portal{% endblock %}
+
+{% block content %}
+<div class="auth-page-wrapper">
+    <div class="auth-card-modern">
+        <div class="auth-card-header">
+            <div class="auth-shield-logo">
+                <div class="logo-shield">
+                    <div class="shield-inner">
+                        <div class="shield-icon"></div>
+                    </div>
+                </div>
+            </div>
+            <h1 class="auth-title">Create an Account</h1>
+            <p class="auth-subtitle">Register to run neural forensics and track detection history</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages-wrap">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" id="registerForm" class="auth-form-modern" autocomplete="on">
+            <div class="form-group-modern">
+                <label for="username" class="form-label-modern">Username</label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" name="username" class="form-input-modern" placeholder="Minimum 3 characters" required minlength="3" autofocus>
+                </div>
+                <small class="form-help-modern">At least 3 characters</small>
+            </div>
+
+            <div class="form-group-modern">
+                <label for="password" class="form-label-modern">Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" class="form-input-modern" placeholder="••••••••••••" required minlength="8">
+                </div>
+                <div id="password-requirements" class="password-requirements-modern">
+                    <div class="requirement-item" id="req-length">✗ At least 8 characters</div>
+                    <div class="requirement-item" id="req-uppercase">✗ One uppercase letter (A-Z)</div>
+                    <div class="requirement-item" id="req-lowercase">✗ One lowercase letter (a-z)</div>
+                    <div class="requirement-item" id="req-number">✗ One number (0-9)</div>
+                    <div class="requirement-item" id="req-special">✗ One special character (!@#$%^&amp;*)</div>
+                </div>
+            </div>
+
+            <div class="form-group-modern">
+                <label for="confirm_password" class="form-label-modern">Confirm Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-input-modern" placeholder="••••••••••••" required>
+                </div>
+                <div id="password-match" class="password-match-modern"></div>
+            </div>
+
+            <button type="submit" class="btn-auth-submit" id="submitBtn">
+                <span>Complete Registration</span>
+                <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </form>
+
+        <div class="auth-card-footer">
+            <p>Already have an account? <a href="{{ url_for('main.login') }}" class="auth-link-highlight">Sign in here</a></p>
+            <p class="auth-back-link">
+                <a href="{{ url_for('main.landing') }}">← Back to FalsifyX Overview</a>
+            </p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const passwordInput = document.getElementById('password');
+    const confirmPasswordInput = document.getElementById('confirm_password');
+    const passwordMatch = document.getElementById('password-match');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function validatePassword(password) {
+        return {
+            length: password.length >= 8,
+            uppercase: /[A-Z]/.test(password),
+            lowercase: /[a-z]/.test(password),
+            number: /[0-9]/.test(password),
+            special: /[!@#$%^&*()_+\-=\[\]{}|;:,.<>?]/.test(password)
+        };
+    }
+
+    function updatePasswordRequirements() {
+        if (!passwordInput) return;
+        const password = passwordInput.value;
+        const reqs = validatePassword(password);
+
+        updateRequirement('req-length', reqs.length);
+        updateRequirement('req-uppercase', reqs.uppercase);
+        updateRequirement('req-lowercase', reqs.lowercase);
+        updateRequirement('req-number', reqs.number);
+        updateRequirement('req-special', reqs.special);
+    }
+
+    function updateRequirement(elementId, isMet) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        if (isMet) {
+            el.classList.add('met');
+            el.textContent = el.textContent.replace('✗', '✓');
+        } else {
+            el.classList.remove('met');
+            el.textContent = el.textContent.replace('✓', '✗');
+        }
+    }
+
+    function checkPasswordMatch() {
+        if (!passwordInput || !confirmPasswordInput || !passwordMatch) return;
+        const p1 = passwordInput.value;
+        const p2 = confirmPasswordInput.value;
+
+        if (p2.length === 0) {
+            passwordMatch.textContent = '';
+            passwordMatch.className = 'password-match-modern';
+            return;
+        }
+
+        if (p1 === p2) {
+            passwordMatch.textContent = '✓ Passwords match';
+            passwordMatch.className = 'password-match-modern match-success';
+        } else {
+            passwordMatch.textContent = '✗ Passwords do not match';
+            passwordMatch.className = 'password-match-modern match-error';
+        }
+    }
+
+    if (passwordInput) {
+        passwordInput.addEventListener('input', updatePasswordRequirements);
+    }
+    if (confirmPasswordInput) {
+        confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+    }
+});
+</script>
+{% endblock %}

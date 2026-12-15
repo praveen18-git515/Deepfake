@@ -1,0 +1,98 @@
+{
+  "phase": "Phase 5 Step 52",
+  "experiment_name": "E1_Post_Training_Calibration",
+  "checkpoint_path": "kaggle_experiment_results/FalsifyX_Phase3_E1_E2_Results/exp_e1/best_exp_e1.pth",
+  "checkpoint_sha256": "db512dcc5fabcfb1b0e166bfa2bcab5cc133510ec4a95848a73b3108ba1f93b6",
+  "class_mapping": {
+    "0": "Real",
+    "1": "AI-generated",
+    "2": "Manipulated"
+  },
+  "calibration_manifest": {
+    "path": "datasets/processed/phase2_expanded/manifests/dev_cal_600.csv",
+    "total_samples": 600,
+    "class_counts": {
+      "Real": 200,
+      "AI-generated": 200,
+      "Manipulated": 200
+    }
+  },
+  "validation_manifest": {
+    "path": "datasets/processed/phase2_expanded/manifests/val_manifest_900.csv",
+    "total_samples": 900,
+    "class_counts": {
+      "Real": 300,
+      "AI-generated": 300,
+      "Manipulated": 300
+    }
+  },
+  "temperature_scaling": {
+    "optimal_T": 1.0988,
+    "nll_before": 0.3621,
+    "nll_after": 0.3603,
+    "ece_before": 0.0245,
+    "ece_after": 0.0349,
+    "note": "Argmax predictions and accuracy are strictly unchanged by positive scalar temperature scaling."
+  },
+  "decision_thresholds": {
+    "tau_vector": [0.62, 1.00, 0.95],
+    "calibration_metrics_baseline": {
+      "accuracy": 0.8717,
+      "macro_f1": 0.8715,
+      "real_recall": 0.8550,
+      "ai_recall": 0.8800,
+      "manip_recall": 0.8800,
+      "real_fp_fake_rate": 0.1450,
+      "real_fp_fake_count": 29,
+      "confusion_matrix": [
+        [171, 13, 16],
+        [14, 176, 10],
+        [15, 9, 176]
+      ]
+    },
+    "calibration_metrics_calibrated": {
+      "accuracy": 0.8733,
+      "macro_f1": 0.8732,
+      "real_recall": 0.8850,
+      "ai_recall": 0.8650,
+      "manip_recall": 0.8700,
+      "real_fp_fake_rate": 0.1150,
+      "real_fp_fake_count": 23,
+      "confusion_matrix": [
+        [177, 10, 13],
+        [18, 173, 9],
+        [17, 9, 174]
+      ]
+    }
+  },
+  "validation_out_of_sample": {
+    "baseline": {
+      "accuracy": 0.9000,
+      "macro_f1": 0.8999,
+      "real_recall": 0.8800,
+      "ai_recall": 0.9267,
+      "manip_recall": 0.8933,
+      "real_fp_fake_rate": 0.1200,
+      "real_fp_fake_count": 36,
+      "confusion_matrix": [
+        [264, 15, 21],
+        [16, 278, 6],
+        [17, 15, 268]
+      ]
+    },
+    "calibrated": {
+      "accuracy": 0.8967,
+      "macro_f1": 0.8969,
+      "real_recall": 0.9033,
+      "ai_recall": 0.9067,
+      "manip_recall": 0.8800,
+      "real_fp_fake_rate": 0.0967,
+      "real_fp_fake_count": 29,
+      "confusion_matrix": [
+        [271, 12, 17],
+        [20, 272, 8],
+        [22, 14, 264]
+      ]
+    }
+  }
+}

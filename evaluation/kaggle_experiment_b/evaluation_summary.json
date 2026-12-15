@@ -1,0 +1,90 @@
+{
+  "sample_count": 450,
+  "correct_count": 327,
+  "incorrect_count": 123,
+  "accuracy": 0.726667,
+  "accuracy_pct": 72.67,
+  "macro_precision": 0.736897,
+  "macro_recall": 0.726667,
+  "macro_f1": 0.728422,
+  "weighted_f1": 0.728422,
+  "confusion_matrix": [
+    [
+      101,
+      13,
+      36
+    ],
+    [
+      14,
+      110,
+      26
+    ],
+    [
+      28,
+      6,
+      116
+    ]
+  ],
+  "per_class": {
+    "Real": {
+      "class_id": 0,
+      "tp": 101,
+      "fp": 42,
+      "fn": 49,
+      "tn": 258,
+      "support": 150,
+      "precision": 0.706294,
+      "recall": 0.673333,
+      "f1": 0.68942
+    },
+    "AI-generated": {
+      "class_id": 1,
+      "tp": 110,
+      "fp": 19,
+      "fn": 40,
+      "tn": 281,
+      "support": 150,
+      "precision": 0.852713,
+      "recall": 0.733333,
+      "f1": 0.78853
+    },
+    "Manipulated": {
+      "class_id": 2,
+      "tp": 116,
+      "fp": 62,
+      "fn": 34,
+      "tn": 238,
+      "support": 150,
+      "precision": 0.651685,
+      "recall": 0.773333,
+      "f1": 0.707317
+    }
+  },
+  "error_analysis": {
+    "real_false_accusations_total": 49,
+    "real_confused_as_ai": 13,
+    "real_confused_as_manip": 36,
+    "fakes_missed_as_real_total": 42,
+    "ai_missed_as_real": 14,
+    "manip_missed_as_real": 28,
+    "mutual_real_manip_errors": 64,
+    "ai_misclassified_as_manip": 26,
+    "manip_misclassified_as_ai": 6
+  },
+  "baseline_comparison": {
+    "previous_baseline_accuracy": 0.717778,
+    "previous_baseline_correct": 323,
+    "accuracy_delta": 0.008889,
+    "accuracy_delta_pct": 0.89,
+    "correct_delta": 4,
+    "is_improved": true
+  },
+  "evaluation_duration_sec": 165.48,
+  "mean_latency_ms": 367.74,
+  "checkpoint_path": "kaggle_experiment_results/FalsifyX_Best_Candidate/falsifyx_experiment_B/exp_b/best_exp_b.pth",
+  "checkpoint_sha256": "671c93956fb8d90eca1f09383af63908b5d4a98ce6920f2ac922926f05160629",
+  "manifest_path": "datasets/processed/omnifake_set/image/test_manifest.csv",
+  "manifest_sha256": "24f7ad90920b04362c68661242b331e6ca36b7d4cd0c3e84895930ecdba426c6",
+  "device": "cpu",
+  "timestamp": "2026-11-18T14:46:38.915615"
+}

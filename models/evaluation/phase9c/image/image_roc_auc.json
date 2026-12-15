@@ -1,0 +1,14 @@
+{
+  "roc_auc_ovr": {
+    "Real": 0.781533,
+    "AI-generated": 0.861956,
+    "Manipulated": 0.761178
+  },
+  "macro_roc_auc": 0.801556,
+  "pr_auc_ovr": {
+    "Real": 0.668292,
+    "AI-generated": 0.783986,
+    "Manipulated": 0.597643
+  },
+  "macro_pr_auc": 0.683307
+}

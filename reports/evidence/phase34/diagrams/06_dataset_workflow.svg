@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 850" width="1400" height="850" style="background:#0b1120; font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <marker id="arr6" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr6-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#34d399"/>
+    </marker>
+  </defs>
+
+  <text x="700" y="45" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="700">FalsifyX — OmniFake-SET Dataset Workflow &amp; Ingestion Pipeline</text>
+  <text x="700" y="70" text-anchor="middle" fill="#94a3b8" font-size="14">Upstream Hugging Face Repository, Parquet Ingestion, Serialized Feature Caching, and Held-Out Benchmarks</text>
+
+  <!-- Step 1: Remote Repository -->
+  <g transform="translate(60, 100)">
+    <rect width="380" height="180" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="380" height="30" rx="10" fill="#0f172a"/>
+    <rect y="20" width="380" height="10" fill="#0f172a"/>
+    <text x="190" y="20" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">1. UPSTREAM DATASET IDENTITY</text>
+    <text x="30" y="55" fill="#f8fafc" font-size="13" font-weight="600">Hugging Face Repository (Verified Phase 32A):</text>
+    <text x="30" y="78" fill="#38bdf8" font-size="12" font-weight="700">Zlatan-Ye/OmniFake-SET</text>
+    <text x="30" y="100" fill="#94a3b8" font-size="11">• Git Commit: cbac9174fc8c7527abc86aedcc91266e8c9e52df</text>
+    <text x="30" y="120" fill="#94a3b8" font-size="11">• Canonical Class Mapping (0: real, 1: full_synthetic, 2: tampered)</text>
+    <text x="30" y="142" fill="#ef4444" font-size="11">⚠ JamalLee/Omni-Fake-SET resolved as obsolete placeholder (404)</text>
+    <text x="30" y="162" fill="#64748b" font-size="10">Source: CVPR 2024 / IEEE benchmark repository</text>
+  </g>
+
+  <line x1="440" y1="190" x2="500" y2="190" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr6)"/>
+
+  <!-- Step 2: Parquet Shards -->
+  <g transform="translate(510, 100)">
+    <rect width="400" height="180" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="400" height="30" rx="10" fill="#0f172a"/>
+    <rect y="20" width="400" height="10" fill="#0f172a"/>
+    <text x="200" y="20" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">2. RAW PARQUET PARTITIONS (1.84 GB)</text>
+    <text x="30" y="55" fill="#f8fafc" font-size="12" font-weight="600">Image Partitions (PyArrow Decoded):</text>
+    <text x="30" y="75" fill="#94a3b8" font-size="11">• image/train-00000.parquet (500.56 MB, 7,370 rows)</text>
+    <text x="30" y="93" fill="#94a3b8" font-size="11">• image/test-00000.parquet (336.23 MB, 3,604 rows → 450 canonical)</text>
+    <text x="30" y="111" fill="#94a3b8" font-size="11">• image/test-00001.parquet (Disjoint extended test split: 3,000 items)</text>
+    <text x="30" y="135" fill="#f8fafc" font-size="12" font-weight="600">Video Partitions (OpenCV Frame Sampler):</text>
+    <text x="30" y="153" fill="#94a3b8" font-size="11">• video/train-00000.parquet (499.64 MB, 369 rows)</text>
+    <text x="30" y="171" fill="#94a3b8" font-size="11">• video/test-00001.parquet (501.07 MB, 357 rows → 300 canonical)</text>
+  </g>
+
+  <line x1="910" y1="190" x2="970" y2="190" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr6)"/>
+
+  <!-- Step 3: Serialized Feature Caching -->
+  <g transform="translate(980, 100)">
+    <rect width="360" height="180" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+    <rect width="360" height="30" rx="10" fill="#0f172a"/>
+    <rect y="20" width="360" height="10" fill="#0f172a"/>
+    <text x="180" y="20" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">3. SERIALIZED FEATURE CACHING</text>
+    <text x="30" y="55" fill="#f8fafc" font-size="12" font-weight="600">Extracted In-Memory Caches (63.3 MB):</text>
+    <text x="30" y="80" fill="#38bdf8" font-size="11" font-weight="700">• vit_b16_features.pt (11.70 MB)</text>
+    <text x="45" y="98" fill="#94a3b8" font-size="11">Shape: [3,900, 768] (ViT CLS Embeddings)</text>
+    <text x="30" y="125" fill="#c084fc" font-size="11" font-weight="700">• efficientnet_b0_features.pt (51.61 MB)</text>
+    <text x="45" y="143" fill="#94a3b8" font-size="11">Shape: [660, 16, 1280] (Video Frame Sequences)</text>
+    <text x="30" y="168" fill="#64748b" font-size="10">Enables high-throughput iterative training without GPU bottleneck</text>
+  </g>
+
+  <!-- Downward arrows to training & evaluation splits -->
+  <line x1="1160" y1="280" x2="1160" y2="350" stroke="#34d399" stroke-width="2" marker-end="url(#arr6-green)"/>
+  <line x1="250" y1="280" x2="250" y2="350" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr6)"/>
+  <line x1="710" y1="280" x2="710" y2="350" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr6)"/>
+
+  <!-- Step 4: Training & Evaluation Splits Panel -->
+  <g transform="translate(60, 360)">
+    <rect width="1280" height="430" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <rect width="1280" height="36" rx="12" fill="#0f172a"/>
+    <rect y="20" width="1280" height="16" fill="#0f172a"/>
+    <text x="30" y="24" fill="#38bdf8" font-size="13" font-weight="700" letter-spacing="1">4. DATASET SPLITS, TRAINING STRATIFICATION &amp; HELD-OUT EVALUATIONS</text>
+
+    <!-- Sub-box A: Image Splits -->
+    <rect x="40" y="60" width="580" height="180" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="60" y="85" fill="#38bdf8" font-size="14" font-weight="700">Image Ingestion &amp; Split Breakdown (3,900 Items)</text>
+    <text x="60" y="110" fill="#f8fafc" font-size="12">• Training Split: 3,000 images (1,000 Real, 1,000 Synthetic, 1,000 Tampered)</text>
+    <text x="60" y="132" fill="#f8fafc" font-size="12">• Validation Split: 450 images (150 Real, 150 Synthetic, 150 Tampered)</text>
+    <text x="60" y="154" fill="#34d399" font-size="12">• Canonical Test Split: 450 images (150 Real, 150 Synthetic, 150 Tampered)</text>
+    <text x="75" y="174" fill="#94a3b8" font-size="11">Source: test-00000.parquet | Accuracy: 71.78% | Macro F1: 71.97%</text>
+    <text x="60" y="196" fill="#c084fc" font-size="12">• Extended Held-Out Test Split: 3,000 images (Phase 19 Evaluation)</text>
+    <text x="75" y="216" fill="#94a3b8" font-size="11">Source: test-00001.parquet | Accuracy: 73.33% | Macro F1: 73.41% (Zero Test Leakage)</text>
+
+    <!-- Sub-box B: Video Splits -->
+    <rect x="660" y="60" width="580" height="180" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="680" y="85" fill="#c084fc" font-size="14" font-weight="700">Video Ingestion &amp; Split Breakdown (660 Videos)</text>
+    <text x="680" y="110" fill="#f8fafc" font-size="12">• Training Split: 300 videos (100 Real, 100 Synthetic, 100 Tampered)</text>
+    <text x="680" y="132" fill="#f8fafc" font-size="12">• Validation Split: 60 videos (20 Real, 20 Synthetic, 20 Tampered)</text>
+    <text x="680" y="154" fill="#34d399" font-size="12">• Canonical Test Split: 300 videos (100 Real, 100 Synthetic, 100 Tampered)</text>
+    <text x="695" y="174" fill="#94a3b8" font-size="11">Source: video/test-00001.parquet | Accuracy: 92.00% | Macro F1: 91.94%</text>
+    <text x="680" y="196" fill="#fbbf24" font-size="12">• Frame Ingestion Volume: 660 videos × 16 frames = 10,560 decoded frames</text>
+    <text x="695" y="216" fill="#94a3b8" font-size="11">Feature cache: [660, 16, 1280] serialized float32 representations</text>
+
+    <!-- Sub-box C: Consistency & Traceability Matrix -->
+    <rect x="40" y="260" width="1200" height="145" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <text x="60" y="285" fill="#34d399" font-size="13" font-weight="700">Audit Traceability &amp; Dataset Invariance (Phase 32A &amp; Phase 33 Validated):</text>
+    <text x="60" y="310" fill="#cbd5e1" font-size="11">1. Zero Overlap Guarantee: Sample ID intersection between canonical 450-image test set and 3,000-image extended set is exactly 0.</text>
+    <text x="60" y="332" fill="#cbd5e1" font-size="11">2. Stratified Class Balance: All evaluation sets maintain an exact 1:1:1 class ratio across Real, Synthetic, and Tampered distributions.</text>
+    <text x="60" y="354" fill="#cbd5e1" font-size="11">3. Deterministic Pipeline: Preprocessing applies uniform ImageOps.exif_transpose() and standard ImageNet bicubic interpolation.</text>
+    <text x="60" y="376" fill="#64748b" font-size="10">Local Checkpoints Verified: models/best_image_candidate_model.pth (SHA256: 344 MB) and models/best_video_model.pth (SHA256: 30.8 MB)</text>
+  </g>
+</svg>

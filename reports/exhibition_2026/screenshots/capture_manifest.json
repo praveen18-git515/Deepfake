@@ -1,0 +1,119 @@
+{
+  "R01": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\report\\R01_Landing_Page.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 1652661,
+    "sha256": "036ad609a183c81da4beffcd15d4cf1475b4567a7dcd421dd1614b77a2634be0"
+  },
+  "R02": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\report\\R02_Login_Page.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 1290956,
+    "sha256": "88161fcace0554be18279c4bdacfc81acf7423c4f8a4781b914c629a0e866d3c"
+  },
+  "R03": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\report\\R03_Registration_Page.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 1397149,
+    "sha256": "fbfbcfd7962ec5e8142bd8f5f0019cb9f804df2c86d66a97f02c7a0dfa47b2a4"
+  },
+  "R04": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\report\\R04_Dashboard.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 720803,
+    "sha256": "ba20bc172d9e3821513fed3e01007778939314edb11fa0994f2ac97f47a316e5"
+  },
+  "R09": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\report\\R09_Upload_Validation.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 736680,
+    "sha256": "833e069687295497ac6b7eca22f2e995abbd7fa3afbfafeceaae6e2e8887c522"
+  },
+  "R05": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\report\\R05_Image_Detection.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 343474,
+    "sha256": "38c0766294e2d1d15906f1fbdcf46c84623798c89bb72e29b710f76416e1abfa"
+  },
+  "P01": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\poster\\P01_Image_Detection_Result.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 343474,
+    "sha256": "38c0766294e2d1d15906f1fbdcf46c84623798c89bb72e29b710f76416e1abfa"
+  },
+  "R06": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\report\\R06_Video_Processing.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 168048,
+    "sha256": "75edb79344f24cb2881b2b2646c184779b4e8c91f1161144280f5233454687bb"
+  },
+  "R07": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\report\\R07_Video_Detection.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 343537,
+    "sha256": "276af43d95a7809f49d8fba0f474e282d1fcaec55c2fd02facb70490ac743ed6"
+  },
+  "P02": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\poster\\P02_Video_Detection_Result.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 343537,
+    "sha256": "276af43d95a7809f49d8fba0f474e282d1fcaec55c2fd02facb70490ac743ed6"
+  },
+  "R08": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\report\\R08_Detection_History.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 1108983,
+    "sha256": "247d4dc5c7b02890152560bded51be63dd96910ac9f5685f473b33859c9439d8"
+  },
+  "P03": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\poster\\P03_Detection_History.png",
+    "dimensions": [
+      1920,
+      1080
+    ],
+    "bytes": 1108983,
+    "sha256": "247d4dc5c7b02890152560bded51be63dd96910ac9f5685f473b33859c9439d8"
+  },
+  "R10": {
+    "path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\reports\\exhibition_2026\\screenshots\\report\\R10_Theme_Comparison.png",
+    "dimensions": [
+      3840,
+      1080
+    ],
+    "bytes": 1532811,
+    "sha256": "3871f56126978b951d184293dbaebb0f5974c2ff848dedc5c74d9677696b5505"
+  }
+}

@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900" style="background:#0b1120; font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arr-purple" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#c084fc"/>
+    </marker>
+    <marker id="arr-green" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#34d399"/>
+    </marker>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Title & Header -->
+  <text x="700" y="45" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="700" letter-spacing="0.5">FalsifyX — End-to-End System Architecture</text>
+  <text x="700" y="70" text-anchor="middle" fill="#94a3b8" font-size="14">Three-Tier Architecture: Presentation Tier, Application Controller Tier, and Deep Learning Inference &amp; Persistence Tier</text>
+
+  <!-- ================= TIER 1: PRESENTATION ================= -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="95" width="1300" height="180" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <rect x="50" y="95" width="1300" height="36" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <rect x="50" y="115" width="1300" height="16" fill="#0f172a"/>
+    <text x="70" y="119" fill="#38bdf8" font-size="13" font-weight="700" letter-spacing="1">TIER 1: PRESENTATION TIER (CLIENT / BROWSER INTERFACE)</text>
+    <text x="1320" y="119" text-anchor="end" fill="#64748b" font-size="12">HTML5 • CSS3 Modern Design System • ES6 Vanilla JavaScript</text>
+
+    <!-- Component Cards -->
+    <rect x="80" y="145" width="220" height="110" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="190" y="172" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">Public Landing Page</text>
+    <text x="190" y="195" text-anchor="middle" fill="#94a3b8" font-size="12">Route: /landing</text>
+    <text x="190" y="215" text-anchor="middle" fill="#64748b" font-size="11">Architecture Overview</text>
+    <text x="190" y="233" text-anchor="middle" fill="#64748b" font-size="11">Taxonomy &amp; Capabilities</text>
+
+    <rect x="330" y="145" width="220" height="110" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="440" y="172" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">Authentication Portal</text>
+    <text x="440" y="195" text-anchor="middle" fill="#94a3b8" font-size="12">Routes: /login &amp; /register</text>
+    <text x="440" y="215" text-anchor="middle" fill="#64748b" font-size="11">Scrypt Hash Validation</text>
+    <text x="440" y="233" text-anchor="middle" fill="#64748b" font-size="11">Session Persistence Cookie</text>
+
+    <rect x="580" y="145" width="460" height="110" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="810" y="172" text-anchor="middle" fill="#38bdf8" font-size="15" font-weight="700">Interactive Forensic Workspace</text>
+    <text x="810" y="193" text-anchor="middle" fill="#e2e8f0" font-size="12">Route: /dashboard (Authenticated Lab)</text>
+    <text x="690" y="218" text-anchor="middle" fill="#94a3b8" font-size="11">📷 Image Forensics (ViT-B/16)</text>
+    <text x="930" y="218" text-anchor="middle" fill="#94a3b8" font-size="11">🎬 Video Forensics (EffNet+GRU)</text>
+    <text x="810" y="238" text-anchor="middle" fill="#64748b" font-size="11">Progress Bar • Result Modals • Light/Dark Mode Switcher</text>
+
+    <rect x="1070" y="145" width="250" height="110" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="1195" y="172" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">Audit History Page</text>
+    <text x="1195" y="195" text-anchor="middle" fill="#94a3b8" font-size="12">Route: /history</text>
+    <text x="1195" y="215" text-anchor="middle" fill="#64748b" font-size="11">Strict Per-User Isolation</text>
+    <text x="1195" y="233" text-anchor="middle" fill="#64748b" font-size="11">Filters, Search &amp; Detail Modal</text>
+  </g>
+
+  <!-- Connectors Tier 1 -> Tier 2 -->
+  <line x1="440" y1="255" x2="440" y2="310" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="810" y1="255" x2="810" y2="310" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="1195" y1="255" x2="1195" y2="310" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ================= TIER 2: APPLICATION CONTROLLER ================= -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="315" width="1300" height="210" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <rect x="50" y="315" width="1300" height="36" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <rect x="50" y="335" width="1300" height="16" fill="#0f172a"/>
+    <text x="70" y="339" fill="#c084fc" font-size="13" font-weight="700" letter-spacing="1">TIER 2: APPLICATION &amp; CONTROLLER TIER (FLASK WSGI BACKEND)</text>
+    <text x="1320" y="339" text-anchor="end" fill="#64748b" font-size="12">Python 3.11 • Flask WSGI • Werkzeug Secure Dispatch</text>
+
+    <!-- Component Cards -->
+    <rect x="80" y="365" width="270" height="140" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="215" y="392" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">Security &amp; Session Guard</text>
+    <text x="215" y="415" text-anchor="middle" fill="#c084fc" font-size="11">@login_required Decorator</text>
+    <text x="215" y="435" text-anchor="middle" fill="#94a3b8" font-size="11">Session State Verification</text>
+    <text x="215" y="455" text-anchor="middle" fill="#94a3b8" font-size="11">Path Traversal &amp; Injection Defense</text>
+    <text x="215" y="475" text-anchor="middle" fill="#64748b" font-size="10">User Isolation Boundary</text>
+
+    <rect x="380" y="365" width="270" height="140" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="515" y="392" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">Media Ingestion &amp; Validation</text>
+    <text x="515" y="415" text-anchor="middle" fill="#c084fc" font-size="11">Route: POST /upload</text>
+    <text x="515" y="435" text-anchor="middle" fill="#94a3b8" font-size="11">Extension Routing (Image / Video)</text>
+    <text x="515" y="455" text-anchor="middle" fill="#94a3b8" font-size="11">Pillow &amp; OpenCV Decodability</text>
+    <text x="515" y="475" text-anchor="middle" fill="#64748b" font-size="10">ImageOps.exif_transpose() Fix</text>
+
+    <rect x="680" y="365" width="340" height="140" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1.5"/>
+    <text x="850" y="392" text-anchor="middle" fill="#c084fc" font-size="14" font-weight="700">Inference Dispatcher Engine</text>
+    <text x="850" y="415" text-anchor="middle" fill="#f8fafc" font-size="12">detection.image_inference &amp; video_inference</text>
+    <text x="850" y="435" text-anchor="middle" fill="#94a3b8" font-size="11">ViTImageClassifier Router (Image Modality)</text>
+    <text x="850" y="455" text-anchor="middle" fill="#94a3b8" font-size="11">EfficientNetGRUVideoClassifier (Video Modality)</text>
+    <text x="850" y="475" text-anchor="middle" fill="#34d399" font-size="11">Temperature Scaling Post-Processor</text>
+
+    <rect x="1050" y="365" width="270" height="140" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="1185" y="392" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">Atomic Lifecycle &amp; Retention</text>
+    <text x="1185" y="415" text-anchor="middle" fill="#c084fc" font-size="11">Safe Temporary Ingestion</text>
+    <text x="1185" y="435" text-anchor="middle" fill="#94a3b8" font-size="11">Guarantee: finally: os.remove()</text>
+    <text x="1185" y="455" text-anchor="middle" fill="#94a3b8" font-size="11">Atomic Copy to Media Repository</text>
+    <text x="1185" y="475" text-anchor="middle" fill="#64748b" font-size="10">Storage Quota Guard (50 Max)</text>
+  </g>
+
+  <!-- Connectors Tier 2 -> Tier 3 -->
+  <line x1="850" y1="525" x2="850" y2="580" stroke="#c084fc" stroke-width="2" marker-end="url(#arr-purple)"/>
+  <line x1="1185" y1="525" x2="1185" y2="580" stroke="#34d399" stroke-width="2" marker-end="url(#arr-green)"/>
+
+  <!-- ================= TIER 3: DEEP LEARNING & PERSISTENCE ================= -->
+  <g filter="url(#shadow)">
+    <rect x="50" y="585" width="1300" height="260" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <rect x="50" y="585" width="1300" height="36" rx="12" fill="#0f172a" stroke="#334155" stroke-width="1.5"/>
+    <rect x="50" y="605" width="1300" height="16" fill="#0f172a"/>
+    <text x="70" y="609" fill="#34d399" font-size="13" font-weight="700" letter-spacing="1">TIER 3: DEEP LEARNING INFERENCE &amp; DATA PERSISTENCE TIER</text>
+    <text x="1320" y="609" text-anchor="end" fill="#64748b" font-size="12">PyTorch 2.5.1 • TorchVision 0.20.1 • OmniFake-SET Benchmark</text>
+
+    <!-- Sub-tier A: Image Engine -->
+    <rect x="80" y="635" width="410" height="190" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="285" y="660" text-anchor="middle" fill="#38bdf8" font-size="14" font-weight="700">Image Inference Engine (ViT-B/16)</text>
+    <text x="100" y="685" fill="#e2e8f0" font-size="11" font-weight="600">• Backbone: ViT-B/16 (ImageNet-1K, 85.80M params)</text>
+    <text x="100" y="705" fill="#94a3b8" font-size="11">• Architecture: Blocks 0–9 Frozen, Blocks 10–11 Fine-Tuned</text>
+    <text x="100" y="725" fill="#94a3b8" font-size="11">• Head: Linear(768,256) → LN(256) → GELU → Drop(0.3) → Linear(256,3)</text>
+    <text x="100" y="745" fill="#34d399" font-size="11">• Calibration: Temperature Scaling (T = 2.5969)</text>
+    <text x="100" y="765" fill="#94a3b8" font-size="11">• Accuracy: 71.78% (Canonical 450) / 73.33% (Extended 3k)</text>
+    <text x="100" y="785" fill="#94a3b8" font-size="11">• Checkpoint: models/best_image_candidate_model.pth (344.0 MB)</text>
+    <text x="100" y="805" fill="#64748b" font-size="10">• Latency: ~105 ms / image (Center Crop 224x224)</text>
+
+    <!-- Sub-tier B: Video Engine -->
+    <rect x="520" y="635" width="440" height="190" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="740" y="660" text-anchor="middle" fill="#c084fc" font-size="14" font-weight="700">Video Inference Engine (EfficientNet-B0 + GRU)</text>
+    <text x="540" y="685" fill="#e2e8f0" font-size="11" font-weight="600">• Backbone: EfficientNet-B0 (Frozen 4.0M params)</text>
+    <text x="540" y="705" fill="#94a3b8" font-size="11">• Sampling: 16 Uniform Frames per Video Stream</text>
+    <text x="540" y="725" fill="#94a3b8" font-size="11">• Temporal Aggregator: 2-Layer Bidirectional GRU (1.18M params)</text>
+    <text x="540" y="745" fill="#94a3b8" font-size="11">• Head: Linear(256, 3) Class Head (T = 1.0)</text>
+    <text x="540" y="765" fill="#34d399" font-size="11">• Accuracy: 92.00% | Macro F1: 91.94% | ROC-AUC: 0.9818</text>
+    <text x="540" y="785" fill="#94a3b8" font-size="11">• Checkpoint: models/best_video_model.pth (30.8 MB)</text>
+    <text x="540" y="805" fill="#64748b" font-size="10">• Robustness: High Temporal Consistency Detection</text>
+
+    <!-- Sub-tier C: Data Persistence -->
+    <rect x="990" y="635" width="330" height="190" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+    <text x="1155" y="660" text-anchor="middle" fill="#34d399" font-size="14" font-weight="700">Persistence Repositories</text>
+    <text x="1010" y="685" fill="#e2e8f0" font-size="11" font-weight="600">1. User Credentials Database</text>
+    <text x="1025" y="703" fill="#94a3b8" font-size="11">• instance/users.json (Scrypt Hashes)</text>
+    <text x="1010" y="728" fill="#e2e8f0" font-size="11" font-weight="600">2. Detection Audit Trail</text>
+    <text x="1025" y="746" fill="#94a3b8" font-size="11">• static_files/uploads/user_history.json</text>
+    <text x="1025" y="764" fill="#64748b" font-size="10">• Isolated by user_id, 3-class distribution</text>
+    <text x="1010" y="789" fill="#e2e8f0" font-size="11" font-weight="600">3. Private Media Vault</text>
+    <text x="1025" y="807" fill="#94a3b8" font-size="11">• instance/media/{images,videos} (UUID named)</text>
+  </g>
+</svg>

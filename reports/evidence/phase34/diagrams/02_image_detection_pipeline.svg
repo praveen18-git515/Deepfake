@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 800" width="1400" height="800" style="background:#0b1120; font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <marker id="arr2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/>
+    </marker>
+    <linearGradient id="grad-vit" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Title -->
+  <text x="700" y="45" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="700">FalsifyX — End-to-End Image Detection Pipeline</text>
+  <text x="700" y="70" text-anchor="middle" fill="#94a3b8" font-size="14">From Raw Upload to Calibrated Three-Class Probabilistic Forensic Classification</text>
+
+  <!-- Step 1: Ingestion -->
+  <g transform="translate(60, 110)">
+    <rect width="180" height="150" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="180" height="30" rx="10" fill="#0f172a"/>
+    <rect y="20" width="180" height="10" fill="#0f172a"/>
+    <text x="90" y="20" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">STAGE 1: INGESTION</text>
+    <text x="90" y="55" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="600">Uploaded Image</text>
+    <text x="90" y="78" text-anchor="middle" fill="#94a3b8" font-size="11">Formats: PNG, JPG,</text>
+    <text x="90" y="96" text-anchor="middle" fill="#94a3b8" font-size="11">JPEG, WebP</text>
+    <text x="90" y="120" text-anchor="middle" fill="#34d399" font-size="11">MIME Verification</text>
+    <text x="90" y="138" text-anchor="middle" fill="#64748b" font-size="10">Temporary Storage</text>
+  </g>
+
+  <line x1="240" y1="185" x2="280" y2="185" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Step 2: Preprocessing -->
+  <g transform="translate(290, 110)">
+    <rect width="210" height="150" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="210" height="30" rx="10" fill="#0f172a"/>
+    <rect y="20" width="210" height="10" fill="#0f172a"/>
+    <text x="105" y="20" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">STAGE 2: PREPROCESSING</text>
+    <text x="105" y="55" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="600">EXIF &amp; Spatial Normalization</text>
+    <text x="105" y="78" text-anchor="middle" fill="#34d399" font-size="11">ImageOps.exif_transpose()</text>
+    <text x="105" y="98" text-anchor="middle" fill="#94a3b8" font-size="11">Resize 256 → Crop 224x224</text>
+    <text x="105" y="118" text-anchor="middle" fill="#94a3b8" font-size="11">RGB 3-Channel Conversion</text>
+    <text x="105" y="138" text-anchor="middle" fill="#64748b" font-size="10">ImageNet Mean/Std Norm</text>
+  </g>
+
+  <line x1="500" y1="185" x2="540" y2="185" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Step 3: Feature Extraction -->
+  <g transform="translate(550, 110)">
+    <rect width="250" height="150" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="250" height="30" rx="10" fill="#0f172a"/>
+    <rect y="20" width="250" height="10" fill="#0f172a"/>
+    <text x="125" y="20" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">STAGE 3: VISION TRANSFORMER</text>
+    <text x="125" y="55" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="600">ViT-B/16 Encoder</text>
+    <text x="125" y="78" text-anchor="middle" fill="#94a3b8" font-size="11">196 Patches (16x16) + CLS Token</text>
+    <text x="125" y="98" text-anchor="middle" fill="#94a3b8" font-size="11">Blocks 0–9 Frozen (70.88M)</text>
+    <text x="125" y="118" text-anchor="middle" fill="#34d399" font-size="11">Blocks 10–11 Fine-Tuned (14.18M)</text>
+    <text x="125" y="138" text-anchor="middle" fill="#64748b" font-size="10">Output: CLS Token [1, 768]</text>
+  </g>
+
+  <line x1="800" y1="185" x2="840" y2="185" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Step 4: Classification Head -->
+  <g transform="translate(850, 110)">
+    <rect width="240" height="150" rx="10" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="240" height="30" rx="10" fill="#0f172a"/>
+    <rect y="20" width="240" height="10" fill="#0f172a"/>
+    <text x="120" y="20" text-anchor="middle" fill="#38bdf8" font-size="12" font-weight="700">STAGE 4: MLP HEAD</text>
+    <text x="120" y="55" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="600">ImageMLPClassifier</text>
+    <text x="120" y="78" text-anchor="middle" fill="#94a3b8" font-size="11">Linear(768, 256) → LayerNorm</text>
+    <text x="120" y="98" text-anchor="middle" fill="#94a3b8" font-size="11">GELU Activation</text>
+    <text x="120" y="118" text-anchor="middle" fill="#94a3b8" font-size="11">Dropout (p = 0.30)</text>
+    <text x="120" y="138" text-anchor="middle" fill="#64748b" font-size="10">Linear(256, 3) → Logits [3]</text>
+  </g>
+
+  <line x1="1090" y1="185" x2="1130" y2="185" stroke="#38bdf8" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Step 5: Temperature Calibration -->
+  <g transform="translate(1140, 110)">
+    <rect width="200" height="150" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.5"/>
+    <rect width="200" height="30" rx="10" fill="#0f172a"/>
+    <rect y="20" width="200" height="10" fill="#0f172a"/>
+    <text x="100" y="20" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">STAGE 5: CALIBRATION</text>
+    <text x="100" y="55" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="600">Temperature Scaling</text>
+    <text x="100" y="78" text-anchor="middle" fill="#34d399" font-size="12" font-weight="700">T = 2.5969</text>
+    <text x="100" y="98" text-anchor="middle" fill="#94a3b8" font-size="11">z_cal = logits / T</text>
+    <text x="100" y="118" text-anchor="middle" fill="#94a3b8" font-size="11">Softmax(z_cal)</text>
+    <text x="100" y="138" text-anchor="middle" fill="#64748b" font-size="10">ECE Reduced (-59.7%)</text>
+  </g>
+
+  <!-- Downward arrow to outputs -->
+  <line x1="1240" y1="260" x2="1240" y2="330" stroke="#34d399" stroke-width="2" marker-end="url(#arr2)"/>
+
+  <!-- Stage 6: Probabilistic Taxonomy Output Cards -->
+  <g transform="translate(60, 340)">
+    <rect width="1280" height="410" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+    <rect width="1280" height="36" rx="12" fill="#0f172a"/>
+    <rect y="20" width="1280" height="16" fill="#0f172a"/>
+    <text x="30" y="24" fill="#38bdf8" font-size="13" font-weight="700" letter-spacing="1">FINAL OUTPUT: THREE-CLASS FORENSIC TAXONOMY &amp; APPLICATION CONTRACT</text>
+
+    <!-- Class 0 Card -->
+    <rect x="40" y="60" width="370" height="190" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="40" y="60" width="370" height="32" rx="10" fill="#064e3b"/>
+    <rect x="40" y="80" width="370" height="12" fill="#064e3b"/>
+    <text x="225" y="82" text-anchor="middle" fill="#34d399" font-size="13" font-weight="700">CLASS 0: REAL / AUTHENTIC</text>
+    <text x="60" y="115" fill="#f8fafc" font-size="12" font-weight="600">Definition: Unmodified Optical Media</text>
+    <text x="60" y="138" fill="#94a3b8" font-size="11">• Captured by genuine physical optical camera sensor</text>
+    <text x="60" y="158" fill="#94a3b8" font-size="11">• Natural sensor noise patterns &amp; Bayer filter mosaic</text>
+    <text x="60" y="178" fill="#94a3b8" font-size="11">• Coherent optical depth of field &amp; photon statistics</text>
+    <text x="60" y="200" fill="#34d399" font-size="11">• Invariant natural lighting &amp; reflection gradients</text>
+    <text x="60" y="222" fill="#64748b" font-size="10">Test Recall: 72.00% (Canonical 450) / 73.10% (3k)</text>
+
+    <!-- Class 1 Card -->
+    <rect x="450" y="60" width="370" height="190" rx="10" fill="#0f172a" stroke="#8b5cf6" stroke-width="1.5"/>
+    <rect x="450" y="60" width="370" height="32" rx="10" fill="#4c1d95"/>
+    <rect x="450" y="80" width="370" height="12" fill="#4c1d95"/>
+    <text x="635" y="82" text-anchor="middle" fill="#c084fc" font-size="13" font-weight="700">CLASS 1: AI-GENERATED / SYNTHETIC</text>
+    <text x="470" y="115" fill="#f8fafc" font-size="12" font-weight="600">Definition: Fully Synthesized Generative Media</text>
+    <text x="470" y="138" fill="#94a3b8" font-size="11">• Latent diffusion / GAN generator artifacts</text>
+    <text x="470" y="158" fill="#94a3b8" font-size="11">• Midjourney, Stable Diffusion, DALL-E, StyleGAN</text>
+    <text x="470" y="178" fill="#94a3b8" font-size="11">• Structural frequency anomalies in 2D spectrum</text>
+    <text x="470" y="200" fill="#c084fc" font-size="11">• Synthetic texture smoothing &amp; semantic inconsistencies</text>
+    <text x="470" y="222" fill="#64748b" font-size="10">Test Recall: 73.33% (Canonical 450) / 74.50% (3k)</text>
+
+    <!-- Class 2 Card -->
+    <rect x="860" y="60" width="370" height="190" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="860" y="60" width="370" height="32" rx="10" fill="#78350f"/>
+    <rect x="860" y="80" width="370" height="12" fill="#78350f"/>
+    <text x="1045" y="82" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="700">CLASS 2: MANIPULATED / TAMPERED</text>
+    <text x="880" y="115" fill="#f8fafc" font-size="12" font-weight="600">Definition: Locally Spliced or Modified Real Media</text>
+    <text x="880" y="138" fill="#94a3b8" font-size="11">• Local splicing, copy-move, object removal/insertion</text>
+    <text x="880" y="158" fill="#94a3b8" font-size="11">• Deepfake face swaps, expression reenactments</text>
+    <text x="880" y="178" fill="#94a3b8" font-size="11">• Boundary edge discontinuities &amp; resampling artifacts</text>
+    <text x="880" y="200" fill="#fbbf24" font-size="11">• Inconsistent noise floor across composite regions</text>
+    <text x="880" y="222" fill="#64748b" font-size="10">Test Recall: 70.00% (Canonical 450) / 72.40% (3k)</text>
+
+    <!-- Bottom Metadata Panel -->
+    <rect x="40" y="270" width="1190" height="110" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="60" y="295" fill="#38bdf8" font-size="13" font-weight="700">Application Integration &amp; Security Guarantees:</text>
+    <text x="60" y="320" fill="#cbd5e1" font-size="11">✓ Zero Data Leakage: Files isolated in user_history.json per authenticated user_id; unauthorized requests receive 403 Forbidden.</text>
+    <text x="60" y="342" fill="#cbd5e1" font-size="11">✓ Calibrated Confidence Score: Probability distribution passed through T = 2.5969 to eliminate neural overconfidence.</text>
+    <text x="60" y="364" fill="#cbd5e1" font-size="11">✓ Safe Media Lifecycle: Temporary files scrubbed in finally block; persisted copies stored in isolated instance/media/ directory.</text>
+  </g>
+</svg>

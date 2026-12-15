@@ -1,0 +1,111 @@
+{
+  "evaluation_name": "Phase 3 Experiment E1 Independent Test Vault Evaluation",
+  "timestamp": "2026-11-18T23:37:31.406769",
+  "checkpoint_path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\kaggle_experiment_results/FalsifyX_Phase3_E1_E2_Results/exp_e1/best_exp_e1.pth",
+  "checkpoint_sha256": "db512dcc5fabcfb1b0e166bfa2bcab5cc133510ec4a95848a73b3108ba1f93b6",
+  "manifest_path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\datasets/processed/phase3_independent_vault/manifests/phase3_independent_test_vault_manifest_1800.csv",
+  "manifest_sha256": "c76b8525ca28771e1dfac5a7cfccdbaea4b298002a6f1054360d9c8e32b5ac44",
+  "model_architecture": "TorchVision ViT-B/16 + ImageMLPClassifier",
+  "num_classes": 3,
+  "class_mapping": {
+    "0": "Real",
+    "1": "AI-generated",
+    "2": "Manipulated"
+  },
+  "preprocessing": {
+    "exif_transpose": true,
+    "resize": 256,
+    "interpolation": "bilinear",
+    "center_crop": 224,
+    "normalization": "ImageNet (mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])"
+  },
+  "metrics": {
+    "total_samples": 1800,
+    "total_correct": 1368,
+    "total_incorrect": 432,
+    "accuracy": 0.76,
+    "accuracy_pct": 76.0,
+    "confidence_interval_95": {
+      "normal_margin_of_error": 0.0197,
+      "normal_margin_of_error_pct": 1.97,
+      "normal_ci_lower_pct": 74.03,
+      "normal_ci_upper_pct": 77.97,
+      "wilson_ci_lower_pct": 73.97,
+      "wilson_ci_upper_pct": 77.92,
+      "note": "95% confidence interval estimated on N=1800 held-out test sample"
+    },
+    "macro_precision": 0.7598,
+    "macro_recall": 0.76,
+    "macro_f1": 0.7591,
+    "per_class": {
+      "Real": {
+        "class_id": 0,
+        "true_positives": 409,
+        "false_positives": 138,
+        "false_negatives": 191,
+        "support": 600,
+        "precision": 0.7477,
+        "recall": 0.6817,
+        "f1": 0.7132
+      },
+      "AI-generated": {
+        "class_id": 1,
+        "true_positives": 491,
+        "false_positives": 125,
+        "false_negatives": 109,
+        "support": 600,
+        "precision": 0.7971,
+        "recall": 0.8183,
+        "f1": 0.8076
+      },
+      "Manipulated": {
+        "class_id": 2,
+        "true_positives": 468,
+        "false_positives": 169,
+        "false_negatives": 132,
+        "support": 600,
+        "precision": 0.7347,
+        "recall": 0.78,
+        "f1": 0.7567
+      }
+    },
+    "confusion_matrix": [
+      [
+        409,
+        59,
+        132
+      ],
+      [
+        72,
+        491,
+        37
+      ],
+      [
+        66,
+        66,
+        468
+      ]
+    ],
+    "forensic_error_analysis": {
+      "false_positive_fake_total": 191,
+      "false_positive_fake_pct": 31.83,
+      "real_predicted_as_ai_generated": 59,
+      "real_predicted_as_manipulated": 132,
+      "false_negative_fake_total": 138,
+      "false_negative_fake_pct": 11.5,
+      "ai_generated_predicted_as_real": 72,
+      "manipulated_predicted_as_real": 66,
+      "synthetic_manipulated_confusion": {
+        "ai_generated_predicted_as_manipulated": 37,
+        "manipulated_predicted_as_ai_generated": 66
+      },
+      "real_manipulated_mutual_confusion": {
+        "real_predicted_as_manipulated": 132,
+        "manipulated_predicted_as_real": 66,
+        "total_mutual_errors": 198
+      }
+    },
+    "inference_time_seconds": 437.85,
+    "samples_per_second": 4.11
+  }
+}

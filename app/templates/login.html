@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Sign In — FalsifyX Detection Portal{% endblock %}
+
+{% block content %}
+<div class="auth-page-wrapper">
+    <div class="auth-card-modern">
+        <div class="auth-card-header">
+            <div class="auth-shield-logo">
+                <div class="logo-shield">
+                    <div class="shield-inner">
+                        <div class="shield-icon"></div>
+                    </div>
+                </div>
+            </div>
+            <h1 class="auth-title">Welcome to FalsifyX</h1>
+            <p class="auth-subtitle">Sign in to access the deepfake detection laboratory</p>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <div class="flash-messages-wrap">
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" class="auth-form-modern" autocomplete="on">
+            <input type="hidden" name="next" value="{{ next or request.args.get('next', '') }}">
+            <div class="form-group-modern">
+                <label for="username" class="form-label-modern">Username</label>
+                <div class="input-wrapper">
+                    <input type="text" id="username" name="username" class="form-input-modern" placeholder="e.g. admin or user" required autofocus>
+                </div>
+            </div>
+
+            <div class="form-group-modern">
+                <div class="form-label-row">
+                    <label for="password" class="form-label-modern">Password</label>
+                </div>
+                <div class="input-wrapper">
+                    <input type="password" id="password" name="password" class="form-input-modern" placeholder="••••••••••••" required>
+                </div>
+            </div>
+
+            <div class="form-group-checkbox">
+                <label class="checkbox-container">
+                    <input type="checkbox" id="remember_me" name="remember_me" value="1">
+                    <span class="checkbox-custom"></span>
+                    <span class="checkbox-text">Remember session on this device</span>
+                </label>
+            </div>
+
+            <button type="submit" class="btn-auth-submit">
+                <span>Sign In to Detection Lab</span>
+                <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                    <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                </svg>
+            </button>
+        </form>
+
+        <div class="demo-credentials-card">
+            <span class="demo-card-title">Demo Credentials</span>
+            <div class="demo-accounts">
+                <div class="demo-acc-item">
+                    <span class="demo-role">Admin:</span>
+                    <code>admin</code> / <code>Admin123!</code>
+                </div>
+                <div class="demo-acc-item">
+                    <span class="demo-role">User:</span>
+                    <code>user</code> / <code>Demo123!</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="auth-card-footer">
+            <p>Don't have an account? <a href="{{ url_for('main.register') }}" class="auth-link-highlight">Create Account</a></p>
+            <p class="auth-back-link">
+                <a href="{{ url_for('main.landing') }}">← Back to FalsifyX Overview</a>
+            </p>
+        </div>
+    </div>
+</div>
+{% endblock %}

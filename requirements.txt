@@ -1,0 +1,28 @@
+# FalsifyX — Production & Development Dependencies
+# Python Runtime: Python 3.11.x (Recommended: 3.11.7)
+
+# Core Web Framework
+flask>=3.0.0
+flask-cors>=5.0.0
+python-dotenv>=1.0.0
+werkzeug>=3.0.0
+
+# Deep Learning & Neural Architectures (PyTorch)
+# CPU Installation: pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# CUDA Installation: pip install torch torchvision --index-url https://download.pytorch.org/whl/cu121
+torch>=2.0.0
+torchvision>=0.15.0
+
+# Scientific Computing & Data Processing
+numpy>=1.24.0
+scipy>=1.10.0
+pandas>=2.0.0
+scikit-learn>=1.2.0
+
+# Computer Vision & Image Processing
+opencv-python-headless>=4.8.0
+Pillow>=10.0.0
+
+# Production & Utilities
+tqdm>=4.65.0
+matplotlib>=3.7.0

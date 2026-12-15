@@ -1,0 +1,157 @@
+{
+  "evaluation_name": "Phase 1 vs Phase 2 Exp B Diagnostic Comparison",
+  "evaluation_type": "diagnostic_in_domain_validation",
+  "timestamp": "2026-11-18T18:13:40.226548",
+  "manifest_path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\datasets\\processed\\phase2_expanded\\manifests\\val_legacy_manifest_450.csv",
+  "manifest_sha256": "1db1e8c112ed5d488aaa2cf16a3aa666afd64c9870764c2eec592a41518d447d",
+  "phase1_checkpoint_path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\kaggle_experiment_results\\FalsifyX_Best_Candidate\\falsifyx_experiment_B\\exp_b\\best_exp_b.pth",
+  "phase1_checkpoint_sha256": "671c93956fb8d90eca1f09383af63908b5d4a98ce6920f2ac922926f05160629",
+  "phase2_checkpoint_path": "C:\\MCA 1st Year\\Deepfake_Detection_first\\Deepfake_Detection\\kaggle_experiment_results\\FalsifyX_Phase2_ExpB\\best_exp_b.pth",
+  "phase2_checkpoint_sha256": "3cb096fc4cdce148555e022d40ef447cd5c5d9a61651d83e7101996f06985a67",
+  "phase1_metrics": {
+    "total_samples": 450,
+    "total_correct": 397,
+    "accuracy": 0.8822,
+    "macro_precision": 0.8832,
+    "macro_recall": 0.8822,
+    "macro_f1": 0.8825,
+    "per_class": {
+      "Real": {
+        "class_id": 0,
+        "true_positives": 131,
+        "false_positives": 25,
+        "false_negatives": 19,
+        "support": 150,
+        "precision": 0.8397,
+        "recall": 0.8733,
+        "f1": 0.8562
+      },
+      "AI-generated": {
+        "class_id": 1,
+        "true_positives": 136,
+        "false_positives": 10,
+        "false_negatives": 14,
+        "support": 150,
+        "precision": 0.9315,
+        "recall": 0.9067,
+        "f1": 0.9189
+      },
+      "Manipulated": {
+        "class_id": 2,
+        "true_positives": 130,
+        "false_positives": 18,
+        "false_negatives": 20,
+        "support": 150,
+        "precision": 0.8784,
+        "recall": 0.8667,
+        "f1": 0.8725
+      }
+    },
+    "confusion_matrix": [
+      [
+        131,
+        7,
+        12
+      ],
+      [
+        8,
+        136,
+        6
+      ],
+      [
+        17,
+        3,
+        130
+      ]
+    ],
+    "real_manip_confusion": {
+      "real_predicted_as_manipulated": 12,
+      "manipulated_predicted_as_real": 17,
+      "total_mutual_errors": 29
+    },
+    "inference_time_seconds": 118.84,
+    "samples_per_second": 3.79
+  },
+  "phase2_metrics": {
+    "total_samples": 450,
+    "total_correct": 396,
+    "accuracy": 0.88,
+    "macro_precision": 0.8801,
+    "macro_recall": 0.88,
+    "macro_f1": 0.88,
+    "per_class": {
+      "Real": {
+        "class_id": 0,
+        "true_positives": 130,
+        "false_positives": 23,
+        "false_negatives": 20,
+        "support": 150,
+        "precision": 0.8497,
+        "recall": 0.8667,
+        "f1": 0.8581
+      },
+      "AI-generated": {
+        "class_id": 1,
+        "true_positives": 138,
+        "false_positives": 13,
+        "false_negatives": 12,
+        "support": 150,
+        "precision": 0.9139,
+        "recall": 0.92,
+        "f1": 0.9169
+      },
+      "Manipulated": {
+        "class_id": 2,
+        "true_positives": 128,
+        "false_positives": 18,
+        "false_negatives": 22,
+        "support": 150,
+        "precision": 0.8767,
+        "recall": 0.8533,
+        "f1": 0.8649
+      }
+    },
+    "confusion_matrix": [
+      [
+        130,
+        8,
+        12
+      ],
+      [
+        6,
+        138,
+        6
+      ],
+      [
+        17,
+        5,
+        128
+      ]
+    ],
+    "real_manip_confusion": {
+      "real_predicted_as_manipulated": 12,
+      "manipulated_predicted_as_real": 17,
+      "total_mutual_errors": 29
+    },
+    "inference_time_seconds": 114.44,
+    "samples_per_second": 3.93
+  },
+  "comparison_delta": {
+    "accuracy_delta": -0.0022,
+    "accuracy_delta_pct": -0.22,
+    "accuracy_relative_gain_pct": -0.25,
+    "correct_samples_delta": -1,
+    "macro_f1_delta": -0.0025,
+    "macro_precision_delta": -0.0031,
+    "macro_recall_delta": -0.0022,
+    "real_manip_mutual_error_delta": 0
+  },
+  "prediction_agreement": {
+    "total_samples": 450,
+    "identical_predictions_count": 432,
+    "agreement_rate_pct": 96.0,
+    "phase2_better_count": 8,
+    "phase1_better_count": 9,
+    "net_sample_gain": -1
+  }
+}

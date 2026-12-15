@@ -1,0 +1,7 @@
+Model,GroundTruth,Pred_Real,Pred_AIGenerated,Pred_Manipulated
+Phase1_ExpB,Real,131,7,12
+Phase1_ExpB,AI-generated,8,136,6
+Phase1_ExpB,Manipulated,17,3,130
+Phase2_ExpB,Real,130,8,12
+Phase2_ExpB,AI-generated,6,138,6
+Phase2_ExpB,Manipulated,17,5,128

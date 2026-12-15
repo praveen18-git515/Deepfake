@@ -1,0 +1,478 @@
+{% extends "base.html" %}
+
+{% block title %}FalsifyX — Media Authentication Workspace{% endblock %}
+
+{% block content %}
+<div class="portal-page-wrapper workspace-standalone-page">
+    <div class="workspace-container">
+        <!-- =====================================================================
+             Media Authentication Workspace Header (Phase 25 Redesign)
+             ===================================================================== -->
+        <header class="workspace-main-header">
+            <div class="workspace-header-content">
+                <div class="workspace-title-group">
+                    <span class="workspace-eyebrow">
+                        <span class="status-pulse-dot"></span>
+                        INTERACTIVE FORENSIC SUITE
+                    </span>
+                    <h1 class="workspace-display-title">Media Authentication Workspace</h1>
+                    <p class="workspace-display-subtitle">
+                        Select an inspection modality to evaluate digital imagery or video streams against our trained deep learning models.
+                    </p>
+                </div>
+
+                <div class="workspace-header-meta">
+                    <!-- Inference Runtime Status Indicator -->
+                    <div class="engine-status-pill" title="Host execution status: Trained PyTorch models active on local CPU">
+                        <span class="engine-dot active"></span>
+                        <div class="engine-details">
+                            <span class="engine-name">Inference Runtime</span>
+                            <span class="engine-meta" id="engineMetaText">PyTorch CPU • Local Sandbox</span>
+                        </div>
+                    </div>
+
+                    <!-- Session Analyses Counter (Preserves unit test ID contract) -->
+                    <div class="workspace-stat-pill" title="Total media records recorded for current user">
+                        <span class="stat-pill-label">Total Analyzed:</span>
+                        <div class="stat-number" id="totalAnalyses">{{ total_count or 0 }}</div>
+                    </div>
+                    <!-- Hidden preservation of secondary stats for JS binding & test contracts -->
+                    <div id="fakeDetected" style="display: none;">0</div>
+                    <span id="accuracyValue" style="display: none;">Trained (Image MLP + Video GRU)</span>
+                    <strong id="imageBadge" style="display: none;">{{ image_count or 0 }}</strong>
+                    <strong id="videoBadge" style="display: none;">{{ video_count or 0 }}</strong>
+                </div>
+            </div>
+
+            <!-- Workspace Modality Selector (Segmented Control) -->
+            <div class="workspace-nav-bar">
+                <div class="workspace-modality-tabs" role="tablist" aria-label="Select forensic modality">
+                    <button type="button" class="workspace-tab-btn active" id="tabImageModality" data-target-module="image" role="tab" aria-selected="true" aria-controls="imageSection">
+                        <span class="tab-glyph">📷</span>
+                        <span class="tab-title">Image Forensics</span>
+                        <span class="tab-badge tab-badge-image">ViT-B/16</span>
+                    </button>
+                    <button type="button" class="workspace-tab-btn" id="tabVideoModality" data-target-module="video" role="tab" aria-selected="false" aria-controls="videoSection">
+                        <span class="tab-glyph">🎬</span>
+                        <span class="tab-title">Video Forensics</span>
+                        <span class="tab-badge tab-badge-video">EfficientNet-B0 + GRU</span>
+                    </button>
+                </div>
+                <div class="workspace-nav-actions">
+                    <a href="{{ url_for('main.history_page') }}" class="btn-dedicated-history" title="Open dedicated history page">
+                        <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Full Detection History &rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <!-- =====================================================================
+             Interactive Workspaces: Image & Video Sections Directly Rendered
+             ===================================================================== -->
+        <main class="workspace-sections-wrapper">
+            <!-- ==================== Image Analysis Section ==================== -->
+            <section id="imageSection" class="analysis-section active" data-modality="image">
+                <!-- Active Laboratory Header Card -->
+                <div class="workspace-header-card image-workspace-header">
+                    <div class="workspace-header-main">
+                        <div class="workspace-header-badge image-badge-accent">
+                            <span class="modality-indicator-dot image-dot"></span>
+                            <span>VISION TRANSFORMER PIPELINE • ACTIVE</span>
+                        </div>
+                        <h2 class="workspace-header-title">Image Forensics Laboratory</h2>
+                        <p class="workspace-header-sub">
+                            Evaluates photographic imagery using ViT-B/16 global patch attention tokens and a trained nonlinear MLP classification head.
+                        </p>
+                    </div>
+                    <div class="workspace-header-controls">
+                        <button type="button" class="control-btn modern-clear-history-btn" id="clearImageHistory" title="Clear all local image analysis records for current user">
+                            <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Clear History</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Compact Technical Specification Strip -->
+                <div class="analysis-description modern-analysis-desc image-desc">
+                    <div class="spec-chips-row">
+                        <div class="spec-chip">
+                            <span class="chip-label">Backbone</span>
+                            <span class="chip-val">ViT-B/16 (768-d CLS)</span>
+                        </div>
+                        <div class="spec-chip">
+                            <span class="chip-label">Head Architecture</span>
+                            <span class="chip-val">Nonlinear MLP (256-d Hidden)</span>
+                        </div>
+                        <div class="spec-chip">
+                            <span class="chip-label">Output Taxonomy</span>
+                            <span class="chip-val">3 Discrete Classes</span>
+                        </div>
+                        <div class="spec-chip">
+                            <span class="chip-label">Formats</span>
+                            <span class="chip-val">PNG, JPG, JPEG, WEBP</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Two-Column Interface -->
+                <div class="section-content modern-workspace-grid">
+                    <!-- LEFT Column: Media Ingestion Portal (~56% width) -->
+                    <div class="detection-portal modern-portal portal-image-accent">
+                        <div class="portal-header modern-portal-header">
+                            <div class="portal-header-left">
+                                <h3 class="portal-heading">Media Ingestion Portal</h3>
+                                <span class="portal-subheading">Drop file or browse storage</span>
+                            </div>
+                            <div class="portal-status-badge badge-image-ready">
+                                <span class="status-indicator active"></span>
+                                <span>ViT-B/16 Ready (CPU)</span>
+                            </div>
+                        </div>
+
+                        <div class="upload-area modern-upload-area" id="imageUploadArea">
+                            <div class="upload-zone modern-upload-zone" data-type="image">
+                                <div class="upload-icon-circle image-icon-circle">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                                        <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                                    </svg>
+                                </div>
+                                <h4 class="upload-primary-text">Drag &amp; drop an image here</h4>
+                                <p class="upload-secondary-text">or click to browse local files</p>
+                                <div class="format-pills-row">
+                                    <span class="format-pill">PNG</span>
+                                    <span class="format-pill">JPG</span>
+                                    <span class="format-pill">JPEG</span>
+                                    <span class="format-pill">WEBP</span>
+                                    <span class="size-limit-pill">Max 100 MB</span>
+                                </div>
+                                <input type="file" id="imageInput" accept="image/*, .webp, .png, .jpg, .jpeg" hidden>
+                                <button type="button" class="upload-btn modern-browse-btn btn-browse-image" onclick="document.getElementById('imageInput').click()">
+                                    <span>Browse Images</span>
+                                </button>
+                            </div>
+
+                            <div id="imagePreviewArea" class="preview-area modern-preview-area hidden">
+                                <div class="preview-card">
+                                    <div class="preview-header">
+                                        <span class="preview-title">Selected Image Preview</span>
+                                        <span class="preview-tag">Ready for Inference</span>
+                                    </div>
+                                    <div class="preview-container">
+                                        <img id="imagePreview" alt="Image preview">
+                                    </div>
+                                    <div class="preview-actions-bar">
+                                        <button class="action-btn analyze modern-analyze-btn btn-analyze-image" id="analyzeImageBtn" type="button">
+                                            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd" />
+                                            </svg>
+                                            <span>Run Neural Forensic Analysis</span>
+                                        </button>
+                                        <button class="action-btn clear modern-clear-btn" id="clearImageBtn" type="button">
+                                            <span>Clear Selection</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT Column: Session History (~40% width) -->
+                    <div class="history-panel modern-history-panel">
+                        <div class="history-header modern-history-header">
+                            <div class="history-header-left">
+                                <h3 class="history-title">Session History</h3>
+                                <span class="history-sub">Audit trail for current browser session</span>
+                                <a href="{{ url_for('main.history_page') }}" class="history-page-link" title="Open full dedicated history page">View Dedicated History &rarr;</a>
+                            </div>
+                            <div class="history-filter modern-filter">
+                                <select id="imageHistoryFilter" aria-label="Filter analysis history">
+                                    <option value="all">All Predictions</option>
+                                    <option value="fake">Fake / Manipulated Only</option>
+                                    <option value="real">Authentic Only</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="history-content modern-history-content" id="imageHistory">
+                            <div class="empty-history modern-empty-history">
+                                <div class="empty-icon-wrap">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+                                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                                        <circle cx="8.5" cy="8.5" r="1.5"/>
+                                        <polyline points="21 15 16 10 5 21"/>
+                                    </svg>
+                                </div>
+                                <h4 class="empty-title">No Image Analyses Yet</h4>
+                                <p class="empty-sub">Upload an image file above to begin forensic verification. Analysis records will be stored locally in this browser session.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== Video Analysis Section ==================== -->
+            <section id="videoSection" class="analysis-section hidden" data-modality="video">
+                <!-- Active Laboratory Header Card -->
+                <div class="workspace-header-card video-workspace-header">
+                    <div class="workspace-header-main">
+                        <div class="workspace-header-badge video-badge-accent">
+                            <span class="modality-indicator-dot video-dot"></span>
+                            <span>EFFICIENTNET-B0 + GRU PIPELINE • ACTIVE</span>
+                        </div>
+                        <h2 class="workspace-header-title">Video Analysis Laboratory</h2>
+                        <p class="workspace-header-sub">
+                            Multi-frame temporal sequence analysis across 16 uniformly sampled frames, modeling inter-frame transitions and boundary stability.
+                        </p>
+                    </div>
+                    <div class="workspace-header-controls">
+                        <button type="button" class="control-btn modern-clear-history-btn" id="clearVideoHistory" title="Clear all local video analysis records for current user">
+                            <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14">
+                                <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+                            </svg>
+                            <span>Clear History</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Compact Technical Specification Strip -->
+                <div class="analysis-description modern-analysis-desc video-desc">
+                    <div class="spec-chips-row">
+                        <div class="spec-chip">
+                            <span class="chip-label">Backbone</span>
+                            <span class="chip-val">EfficientNet-B0 (1,280-d features)</span>
+                        </div>
+                        <div class="spec-chip">
+                            <span class="chip-label">Sequence Model</span>
+                            <span class="chip-val">GRU (256-d Hidden, 16 Frames)</span>
+                        </div>
+                        <div class="spec-chip">
+                            <span class="chip-label">Output Taxonomy</span>
+                            <span class="chip-val">3 Discrete Classes</span>
+                        </div>
+                        <div class="spec-chip">
+                            <span class="chip-label">Formats</span>
+                            <span class="chip-val">MP4, AVI, MOV, WEBM</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Two-Column Interface -->
+                <div class="section-content modern-workspace-grid">
+                    <!-- LEFT Column: Media Ingestion Portal (~56% width) -->
+                    <div class="detection-portal modern-portal portal-video-accent">
+                        <div class="portal-header modern-portal-header">
+                            <div class="portal-header-left">
+                                <h3 class="portal-heading">Media Ingestion Portal</h3>
+                                <span class="portal-subheading">Drop video container or browse storage</span>
+                            </div>
+                            <div class="portal-status-badge badge-video-ready">
+                                <span class="status-indicator active"></span>
+                                <span>GRU Ready (CPU)</span>
+                            </div>
+                        </div>
+
+                        <div class="upload-area modern-upload-area" id="videoUploadArea">
+                            <div class="upload-zone modern-upload-zone" data-type="video">
+                                <div class="upload-icon-circle video-icon-circle">
+                                    <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+                                        <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                                    </svg>
+                                </div>
+                                <h4 class="upload-primary-text">Drag &amp; drop a video here</h4>
+                                <p class="upload-secondary-text">or click to browse local files</p>
+                                <div class="format-pills-row">
+                                    <span class="format-pill">MP4</span>
+                                    <span class="format-pill">AVI</span>
+                                    <span class="format-pill">MOV</span>
+                                    <span class="format-pill">WEBM</span>
+                                    <span class="size-limit-pill">Max 100 MB</span>
+                                </div>
+                                <input type="file" id="videoInput" accept="video/*" hidden>
+                                <button type="button" class="upload-btn modern-browse-btn btn-browse-video" onclick="document.getElementById('videoInput').click()">
+                                    <span>Browse Videos</span>
+                                </button>
+                            </div>
+
+                            <div id="videoPreviewArea" class="preview-area modern-preview-area hidden">
+                                <div class="preview-card">
+                                    <div class="preview-header">
+                                        <span class="preview-title">Selected Video Preview</span>
+                                        <span class="preview-tag">Ready for Temporal Analysis</span>
+                                    </div>
+                                    <div class="preview-container">
+                                        <video id="videoPreview" controls></video>
+                                    </div>
+                                    <div class="preview-actions-bar">
+                                        <button class="action-btn analyze modern-analyze-btn btn-analyze-video" id="analyzeVideoBtn" type="button">
+                                            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16">
+                                                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clip-rule="evenodd" />
+                                            </svg>
+                                            <span>Run Temporal Forensic Analysis</span>
+                                        </button>
+                                        <button class="action-btn clear modern-clear-btn" id="clearVideoBtn" type="button">
+                                            <span>Clear Selection</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT Column: Session History (~40% width) -->
+                    <div class="history-panel modern-history-panel">
+                        <div class="history-header modern-history-header">
+                            <div class="history-header-left">
+                                <h3 class="history-title">Session History</h3>
+                                <span class="history-sub">Audit trail for current browser session</span>
+                                <a href="{{ url_for('main.history_page') }}" class="history-page-link" title="Open full dedicated history page">View Dedicated History &rarr;</a>
+                            </div>
+                            <div class="history-filter modern-filter">
+                                <select id="videoHistoryFilter" aria-label="Filter analysis history">
+                                    <option value="all">All Predictions</option>
+                                    <option value="fake">Fake / Manipulated Only</option>
+                                    <option value="real">Authentic Only</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="history-content modern-history-content" id="videoHistory">
+                            <div class="empty-history modern-empty-history">
+                                <div class="empty-icon-wrap">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+                                        <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"/>
+                                        <line x1="7" y1="2" x2="7" y2="22"/>
+                                        <line x1="17" y1="2" x2="17" y2="22"/>
+                                        <line x1="2" y1="12" x2="22" y2="12"/>
+                                        <line x1="2" y1="7" x2="7" y2="7"/>
+                                        <line x1="2" y1="17" x2="7" y2="17"/>
+                                        <line x1="17" y1="17" x2="22" y2="17"/>
+                                        <line x1="17" y1="7" x2="22" y2="7"/>
+                                    </svg>
+                                </div>
+                                <h4 class="empty-title">No Video Analyses Yet</h4>
+                                <p class="empty-sub">Upload a video file above to begin temporal deepfake evaluation. Analysis records will be stored locally in this browser session.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- =====================================================================
+             Compact Supporting Information Panel (Below Workspace)
+             ===================================================================== -->
+        <footer class="workspace-supporting-footer">
+            <div class="supporting-info-grid">
+                <!-- Taxonomy Classes -->
+                <div class="supporting-card">
+                    <span class="supporting-card-title">Three-Class Forensic Taxonomy</span>
+                    <div class="taxonomy-pill-group">
+                        <span class="tax-pill tax-pill-real">
+                            <span class="tax-indicator"></span>
+                            <strong>Class 0: Real</strong> — Authentic photographic capture
+                        </span>
+                        <span class="tax-pill tax-pill-ai">
+                            <span class="tax-indicator"></span>
+                            <strong>Class 1: AI-generated</strong> — Full generative synthesis
+                        </span>
+                        <span class="tax-pill tax-pill-manipulated">
+                            <span class="tax-indicator"></span>
+                            <strong>Class 2: Manipulated</strong> — Tampered / Spliced / Face-Swap
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 3-Step Verification Workflow -->
+                <div class="supporting-card">
+                    <span class="supporting-card-title">Analysis Protocol</span>
+                    <div class="workflow-steps-inline">
+                        <div class="wf-step">
+                            <span class="wf-step-num">1</span>
+                            <span>Upload Media</span>
+                        </div>
+                        <span class="wf-step-arrow">&rarr;</span>
+                        <div class="wf-step">
+                            <span class="wf-step-num">2</span>
+                            <span>Neural Inference</span>
+                        </div>
+                        <span class="wf-step-arrow">&rarr;</span>
+                        <div class="wf-step">
+                            <span class="wf-step-num">3</span>
+                            <span>Review Forensics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mandatory Forensic Disclaimer Banner -->
+            <div class="workspace-disclaimer-banner">
+                <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16" class="disclaimer-icon">
+                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd" />
+                </svg>
+                <span>Detection results are machine-learning estimates and should not be treated as absolute proof of authenticity.</span>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Analysis Modal -->
+    <div id="analysisModal" class="modal hidden">
+        <div class="modal-content modern-modal-content">
+            <div class="modal-header modern-modal-header">
+                <div class="modal-header-title-wrap">
+                    <span class="modal-eyebrow">
+                        <span class="modal-pulse-dot"></span>
+                        Neural Inference Pipeline
+                    </span>
+                    <h3>Forensic Analysis in Progress</h3>
+                </div>
+                <button class="modal-close" id="closeModal" aria-label="Close analysis modal">×</button>
+            </div>
+            <div class="modal-body modern-modal-body">
+                <div class="analysis-animation modern-analysis-anim">
+                    <div class="scanner-sweep-line"></div>
+                    <div class="brain-scan"></div>
+                    <div class="neural-waves"></div>
+                </div>
+                <h4 id="analysisStatus" class="modern-analysis-status">Initializing neural networks...</h4>
+                <div class="progress-container modern-progress-container">
+                    <div class="progress-bar modern-progress-bar">
+                        <div class="progress-fill modern-progress-fill" id="progressFill"></div>
+                    </div>
+                    <span class="progress-text modern-progress-text" id="progressText">0%</span>
+                </div>
+                <p id="analysisStep" class="modern-analysis-step">Preparing analysis pipeline...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Modal (Requirement 3: Single Final Detection Label) -->
+    <div id="resultsModal" class="modal hidden">
+        <div class="modal-content large modern-modal-content">
+            <div class="modal-header modern-modal-header">
+                <div class="modal-header-title-wrap">
+                    <span class="modal-eyebrow">
+                        <span class="status-pulse-dot"></span>
+                        Forensic Inspection Complete
+                    </span>
+                    <h3 id="resultsTitle" class="modal-main-title">Detection Result</h3>
+                </div>
+                <button class="modal-close" id="closeResultsModal" aria-label="Close results modal">×</button>
+            </div>
+            <div class="modal-body modern-modal-body">
+                <div id="resultsContent"></div>
+                <div class="results-actions modern-results-actions">
+                    <button class="action-btn modern-action-secondary" id="saveResults" type="button">Save to History</button>
+                    <button class="action-btn modern-action-primary" id="newAnalysis" type="button">New Analysis</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="initialDashboardData" type="application/json">
+{{ initial_dashboard_json|safe if initial_dashboard_json else '[]' }}
+</script>
+{% endblock %}

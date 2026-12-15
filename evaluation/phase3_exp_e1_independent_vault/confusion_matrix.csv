@@ -1,0 +1,4 @@
+GroundTruth,Pred_Real,Pred_AIGenerated,Pred_Manipulated
+Real,409,59,132
+AI-generated,72,491,37
+Manipulated,66,66,468

@@ -1,0 +1,158 @@
+{
+  "evaluation_name": "Phase5_Final_Independent_Shard_Evaluation",
+  "checkpoint_sha256": "db512dcc5fabcfb1b0e166bfa2bcab5cc133510ec4a95848a73b3108ba1f93b6",
+  "manifest_path": "datasets/processed/phase5_final_independent_shard/manifests/final_independent_test_manifest_1800.csv",
+  "total_test_samples": 1800,
+  "policy_a": {
+    "name": "Original_E1_Standard_Argmax",
+    "rule": "argmax(raw_logits)",
+    "metrics": {
+      "accuracy": 0.7594,
+      "accuracy_ci_95": [
+        0.7392,
+        0.7786
+      ],
+      "macro_f1": 0.7577,
+      "macro_precision": 0.7592,
+      "macro_recall": 0.7594,
+      "per_class": {
+        "Real": {
+          "precision": 0.7662,
+          "recall": 0.6717,
+          "f1": 0.7158,
+          "tp": 403,
+          "fp": 123,
+          "fn": 197
+        },
+        "AI-generated": {
+          "precision": 0.7842,
+          "recall": 0.86,
+          "f1": 0.8203,
+          "tp": 516,
+          "fp": 142,
+          "fn": 84
+        },
+        "Manipulated": {
+          "precision": 0.7273,
+          "recall": 0.7467,
+          "f1": 0.7368,
+          "tp": 448,
+          "fp": 168,
+          "fn": 152
+        }
+      },
+      "confusion_matrix": [
+        [
+          403,
+          72,
+          125
+        ],
+        [
+          41,
+          516,
+          43
+        ],
+        [
+          82,
+          70,
+          448
+        ]
+      ],
+      "real_fp_fake_count": 197,
+      "real_fp_fake_rate": 0.3283,
+      "real_confused_as_manip": 125,
+      "manip_confused_as_real": 82,
+      "mutual_real_manip_confusion": 207,
+      "real_confused_as_ai": 72,
+      "ai_confused_as_real": 41
+    }
+  },
+  "policy_b": {
+    "name": "Frozen_Calibrated_Cost_Sensitive_Policy",
+    "rule": "argmax(raw_logits + [0.52526574, -0.00000000, 0.05636107])",
+    "temperature_T": 1.0988,
+    "tau_vector": [
+      0.62,
+      1.0,
+      0.95
+    ],
+    "metrics": {
+      "accuracy": 0.7572,
+      "accuracy_ci_95": [
+        0.7369,
+        0.7765
+      ],
+      "macro_f1": 0.7565,
+      "macro_precision": 0.7564,
+      "macro_recall": 0.7572,
+      "per_class": {
+        "Real": {
+          "precision": 0.7162,
+          "recall": 0.7317,
+          "f1": 0.7238,
+          "tp": 439,
+          "fp": 174,
+          "fn": 161
+        },
+        "AI-generated": {
+          "precision": 0.8138,
+          "recall": 0.845,
+          "f1": 0.8291,
+          "tp": 507,
+          "fp": 116,
+          "fn": 93
+        },
+        "Manipulated": {
+          "precision": 0.7394,
+          "recall": 0.695,
+          "f1": 0.7165,
+          "tp": 417,
+          "fp": 147,
+          "fn": 183
+        }
+      },
+      "confusion_matrix": [
+        [
+          439,
+          55,
+          106
+        ],
+        [
+          52,
+          507,
+          41
+        ],
+        [
+          122,
+          61,
+          417
+        ]
+      ],
+      "real_fp_fake_count": 161,
+      "real_fp_fake_rate": 0.2683,
+      "real_confused_as_manip": 106,
+      "manip_confused_as_real": 122,
+      "mutual_real_manip_confusion": 228,
+      "real_confused_as_ai": 55,
+      "ai_confused_as_real": 52
+    }
+  },
+  "policy_transitions_a_to_b": [
+    [
+      526,
+      0,
+      0
+    ],
+    [
+      32,
+      623,
+      3
+    ],
+    [
+      55,
+      0,
+      561
+    ]
+  ],
+  "elapsed_sec": 683.1
+}

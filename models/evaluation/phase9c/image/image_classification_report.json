@@ -1,0 +1,70 @@
+{
+  "model": "ViT-B/16 + Linear(768, 3)",
+  "checkpoint": "best_image_head.pth",
+  "checkpoint_sha256": "75d3bfa99fdc2c1ebbae7290fe6e6800a9e50aab12e1f4462509049a7d6b1a57",
+  "test_dataset": "Zlatan-Ye/OmniFake-SET (image/test-00000.parquet)",
+  "total_test_samples": 450,
+  "per_class": {
+    "Real": {
+      "class_id": 0,
+      "precision": 0.594406,
+      "recall": 0.566667,
+      "f1_score": 0.580205,
+      "support": 150,
+      "correct_predictions": 85,
+      "incorrect_predictions": 65
+    },
+    "AI-generated": {
+      "class_id": 1,
+      "precision": 0.710345,
+      "recall": 0.686667,
+      "f1_score": 0.698305,
+      "support": 150,
+      "correct_predictions": 103,
+      "incorrect_predictions": 47
+    },
+    "Manipulated": {
+      "class_id": 2,
+      "precision": 0.54321,
+      "recall": 0.586667,
+      "f1_score": 0.564103,
+      "support": 150,
+      "correct_predictions": 88,
+      "incorrect_predictions": 62
+    }
+  },
+  "overall": {
+    "accuracy": 0.613333,
+    "balanced_accuracy": 0.613333,
+    "macro_precision": 0.615987,
+    "macro_recall": 0.613333,
+    "macro_f1": 0.614204,
+    "weighted_f1": 0.614204,
+    "matthews_correlation_coefficient": 0.42034,
+    "macro_roc_auc": 0.801556,
+    "macro_pr_auc": 0.683307,
+    "total_samples": 450
+  },
+  "roc_auc_ovr": {
+    "Real": 0.781533,
+    "AI-generated": 0.861956,
+    "Manipulated": 0.761178
+  },
+  "pr_auc_ovr": {
+    "Real": 0.668292,
+    "AI-generated": 0.783986,
+    "Manipulated": 0.597643
+  },
+  "confidence_intervals_95": {
+    "bootstrap_samples": 1000,
+    "seed": 20261106,
+    "accuracy_95ci": [
+      0.568889,
+      0.657778
+    ],
+    "macro_f1_95ci": [
+      0.56984,
+      0.659122
+    ]
+  }
+}

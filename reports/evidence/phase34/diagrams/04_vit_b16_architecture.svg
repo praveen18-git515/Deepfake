@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 850" width="1400" height="850" style="background:#0b1120; font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <marker id="arr4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/>
+    </marker>
+  </defs>
+
+  <text x="700" y="45" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="700">FalsifyX — ViT-B/16 Neural Architecture &amp; MLP Classification Head</text>
+  <text x="700" y="70" text-anchor="middle" fill="#94a3b8" font-size="14">Detailed Parameter Breakdown: 85,996,803 Total Parameters (14,374,659 Trainable, 71,622,144 Frozen)</text>
+
+  <!-- Left: ViT-B/16 Backbone -->
+  <g transform="translate(60, 100)">
+    <rect width="600" height="700" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="600" height="36" rx="12" fill="#0f172a"/>
+    <rect y="20" width="600" height="16" fill="#0f172a"/>
+    <text x="25" y="24" fill="#38bdf8" font-size="13" font-weight="700" letter-spacing="1">TORCHVISION ViT-B/16 BACKBONE (85,798,656 PARAMS)</text>
+
+    <!-- Patch & Pos Embed -->
+    <rect x="25" y="55" width="550" height="100" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+    <text x="45" y="80" fill="#f8fafc" font-size="13" font-weight="600">Patch Extraction &amp; Embedding (FROZEN)</text>
+    <text x="45" y="103" fill="#94a3b8" font-size="11">• Conv2d(3, 768, kernel_size=16, stride=16) → 196 Patches of 16x16</text>
+    <text x="45" y="123" fill="#94a3b8" font-size="11">• Learnable [CLS] Token (768-d) + 1D Position Embedding [197, 768]</text>
+    <text x="45" y="143" fill="#64748b" font-size="10">Subtotal: 742,656 Frozen Parameters</text>
+
+    <!-- Blocks 0-9 Frozen -->
+    <rect x="25" y="170" width="550" height="140" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+    <text x="45" y="195" fill="#f8fafc" font-size="13" font-weight="600">Encoder Blocks 0 through 9 (FROZEN)</text>
+    <text x="45" y="218" fill="#94a3b8" font-size="11">• 10 Transformer Encoder Blocks in series</text>
+    <text x="45" y="238" fill="#94a3b8" font-size="11">• Each Block: LayerNorm → Multi-Head Self-Attention (12 heads, d=64) →</text>
+    <text x="55" y="258" fill="#94a3b8" font-size="11">Residual → LayerNorm → MLP (768 → 3072 → 768, GELU) → Residual</text>
+    <text x="45" y="280" fill="#94a3b8" font-size="11">• Per Block: 7,087,872 parameters × 10 Blocks = 70,878,720 params</text>
+    <text x="45" y="300" fill="#64748b" font-size="10">Status: Frozen during fine-tuning (Preserves foundational ImageNet features)</text>
+
+    <!-- Block 10 Trainable -->
+    <rect x="25" y="325" width="550" height="90" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <text x="45" y="350" fill="#34d399" font-size="13" font-weight="700">Encoder Block 10 (FINE-TUNED / TRAINABLE)</text>
+    <text x="45" y="373" fill="#f8fafc" font-size="11">• Self-Attention &amp; MLP Layer fine-tuned on OmniFake-SET dataset</text>
+    <text x="45" y="393" fill="#94a3b8" font-size="11">• Parameters: 7,087,872 Trainable Params (Learning Rate: 1e-5 with warmup)</text>
+
+    <!-- Block 11 Trainable -->
+    <rect x="25" y="430" width="550" height="90" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <text x="45" y="455" fill="#34d399" font-size="13" font-weight="700">Encoder Block 11 (FINE-TUNED / TRAINABLE)</text>
+    <text x="45" y="478" fill="#f8fafc" font-size="11">• Top Transformer Block fine-tuned for forensic boundary artifacts</text>
+    <text x="45" y="498" fill="#94a3b8" font-size="11">• Parameters: 7,087,872 Trainable Params</text>
+
+    <!-- Encoder Final LayerNorm -->
+    <rect x="25" y="535" width="550" height="60" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+    <text x="45" y="560" fill="#34d399" font-size="12" font-weight="600">Encoder Final LayerNorm: vit.encoder.ln (TRAINABLE)</text>
+    <text x="45" y="580" fill="#94a3b8" font-size="11">• Parameters: 1,536 Trainable Params (Weight [768] + Bias [768])</text>
+
+    <!-- CLS Token extraction -->
+    <rect x="25" y="610" width="550" height="65" rx="8" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="300" y="638" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">Extraction of [CLS] Token Representation</text>
+    <text x="300" y="660" text-anchor="middle" fill="#e0f2fe" font-size="12">z_cls = x[:, 0] ∈ ℝ^(1 × 768)</text>
+  </g>
+
+  <!-- Center Arrow connecting Backbone to Head -->
+  <line x1="660" y1="450" x2="720" y2="450" stroke="#38bdf8" stroke-width="3" marker-end="url(#arr4)"/>
+  <text x="690" y="435" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="600">768-d</text>
+
+  <!-- Right: MLP Classification Head -->
+  <g transform="translate(730, 100)">
+    <rect width="610" height="700" rx="12" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+    <rect width="610" height="36" rx="12" fill="#0f172a"/>
+    <rect y="20" width="610" height="16" fill="#0f172a"/>
+    <text x="25" y="24" fill="#c084fc" font-size="13" font-weight="700" letter-spacing="1">CLASSIFICATION HEAD: ImageMLPClassifier (198,147 PARAMS)</text>
+
+    <!-- Layer 1: Linear(768, 256) -->
+    <rect x="30" y="55" width="550" height="85" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="50" y="80" fill="#f8fafc" font-size="13" font-weight="600">1. Linear Dimension Reduction</text>
+    <text x="50" y="103" fill="#c084fc" font-size="12" font-weight="700">nn.Linear(in_features=768, out_features=256)</text>
+    <text x="50" y="123" fill="#94a3b8" font-size="11">Weights: [256, 768] (196,608) + Bias: [256] (256) = 196,864 parameters</text>
+
+    <!-- Layer 2: LayerNorm(256) -->
+    <rect x="30" y="155" width="550" height="85" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="50" y="180" fill="#f8fafc" font-size="13" font-weight="600">2. Layer Normalization (Phase 32A Consistency Verified)</text>
+    <text x="50" y="203" fill="#34d399" font-size="12" font-weight="700">nn.LayerNorm(normalized_shape=256)</text>
+    <text x="50" y="223" fill="#94a3b8" font-size="11">Gamma [256] + Beta [256] = 512 parameters (LayerNorm, NOT BatchNorm1d)</text>
+
+    <!-- Layer 3: GELU() -->
+    <rect x="30" y="255" width="550" height="75" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="50" y="280" fill="#f8fafc" font-size="13" font-weight="600">3. Non-Linear Activation (Phase 32A Consistency Verified)</text>
+    <text x="50" y="303" fill="#34d399" font-size="12" font-weight="700">nn.GELU() (Gaussian Error Linear Unit, NOT ReLU)</text>
+    <text x="50" y="320" fill="#94a3b8" font-size="11">Parameters: 0 (Smooth probabilistic gating)</text>
+
+    <!-- Layer 4: Dropout(0.30) -->
+    <rect x="30" y="345" width="550" height="75" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="50" y="370" fill="#f8fafc" font-size="13" font-weight="600">4. Regularization</text>
+    <text x="50" y="393" fill="#c084fc" font-size="12" font-weight="700">nn.Dropout(p=0.30)</text>
+    <text x="50" y="410" fill="#94a3b8" font-size="11">Randomly zeros 30% of activations during training to prevent co-adaptation</text>
+
+    <!-- Layer 5: Linear(256, 3) -->
+    <rect x="30" y="435" width="550" height="85" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="50" y="460" fill="#f8fafc" font-size="13" font-weight="600">5. Three-Class Logit Projection</text>
+    <text x="50" y="483" fill="#c084fc" font-size="12" font-weight="700">nn.Linear(in_features=256, out_features=3)</text>
+    <text x="50" y="503" fill="#94a3b8" font-size="11">Weights: [3, 256] (768) + Bias: [3] (3) = 771 parameters</text>
+
+    <!-- Post-processing Box -->
+    <rect x="30" y="535" width="550" height="145" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <text x="50" y="560" fill="#34d399" font-size="13" font-weight="700">Temperature Scaling Calibration (Phase 20 / Phase 32)</text>
+    <text x="50" y="585" fill="#f8fafc" font-size="12">• Calibrated Logits: z_cal = z_raw / 2.5969</text>
+    <text x="50" y="605" fill="#f8fafc" font-size="12">• Calibrated Probability: P(Y=i | x) = exp(z_cal_i) / Σ exp(z_cal_j)</text>
+    <text x="50" y="628" fill="#cbd5e1" font-size="11">• ECE Reduction: 0.1706 (raw) → 0.0688 (calibrated), -59.7% calibration error</text>
+    <text x="50" y="648" fill="#cbd5e1" font-size="11">• Accuracy Invariance: Classification accuracy strictly preserved at 71.78%</text>
+    <text x="50" y="668" fill="#64748b" font-size="10">• Head Checkpoint: models/best_image_candidate_model.pth (344.0 MB)</text>
+  </g>
+</svg>

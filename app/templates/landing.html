@@ -1,0 +1,410 @@
+{% extends "base.html" %}
+
+{% block title %}FalsifyX — Next-Gen AI Content & DeepFake Detection System{% endblock %}
+
+{% block content %}
+<div class="landing-page-wrapper">
+    <!-- Hero Section -->
+    <section class="premium-hero-section" id="overview">
+        <div class="hero-container">
+            <div class="hero-badge-pill">
+                <span class="badge-dot-live"></span>
+                <span>Neural Forensic Framework • ViT-B/16 &amp; EfficientNet-B0</span>
+            </div>
+
+            <h1 class="hero-display-title">
+                Defending Digital Authenticity in the <span class="gradient-text">Generative AI Era</span>
+            </h1>
+
+            <p class="hero-display-subtitle">
+                FalsifyX is an advanced deep learning forensic system designed to detect, classify, and authenticate synthetic media. Powered by Vision Transformers and recurrent temporal neural networks, FalsifyX evaluates imagery and video sequences across an independently validated three-class taxonomy.
+            </p>
+
+            <div class="hero-cta-group">
+                {% if session.user_id %}
+                <a href="{{ url_for('main.dashboard') }}" class="btn-hero-primary">
+                    <span>Enter Detection Lab</span>
+                    <svg class="btn-arrow-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+                {% else %}
+                <a href="{{ url_for('main.login', next=url_for('main.dashboard')) }}" class="btn-hero-primary">
+                    <span>Access Detection Lab</span>
+                    <svg class="btn-arrow-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </a>
+                {% endif %}
+
+                <a href="#workflow" class="btn-hero-secondary">
+                    <span>How FalsifyX Works</span>
+                </a>
+            </div>
+
+            <!-- Architectural Spec Pills -->
+            <div class="hero-spec-strip">
+                <div class="spec-pill">
+                    <span class="spec-pill-label">Image Backbone</span>
+                    <span class="spec-pill-value">ViT-B/16 (768-d CLS)</span>
+                </div>
+                <div class="spec-divider"></div>
+                <div class="spec-pill">
+                    <span class="spec-pill-label">Image Classifier</span>
+                    <span class="spec-pill-value">Nonlinear MLP Head</span>
+                </div>
+                <div class="spec-divider"></div>
+                <div class="spec-pill">
+                    <span class="spec-pill-label">Video Pipeline</span>
+                    <span class="spec-pill-value">EfficientNet-B0 + GRU</span>
+                </div>
+                <div class="spec-divider"></div>
+                <div class="spec-pill">
+                    <span class="spec-pill-label">Taxonomy</span>
+                    <span class="spec-pill-value">3 Discrete Classes</span>
+                </div>
+                <div class="spec-divider"></div>
+                <div class="spec-pill">
+                    <span class="spec-pill-label">Hardware Engine</span>
+                    <span class="spec-pill-value">Local CPU Inference</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modality Features Section -->
+    <section class="landing-section" id="features">
+        <div class="section-container">
+            <div class="section-header-center">
+                <span class="section-eyebrow">Deep Learning Modalities</span>
+                <h2 class="section-title">Dual-Pipeline Neural Forensics</h2>
+                <p class="section-description">
+                    FalsifyX pairs cutting-edge spatial Vision Transformers with recurrent temporal models to inspect distinct digital artifacts across images and video frames.
+                </p>
+            </div>
+
+            <div class="feature-cards-grid">
+                <!-- Image Forensics Card -->
+                <div class="feature-card feature-card-image">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-card-header">
+                        <div class="feature-icon-wrapper icon-image-grad">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                                <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                            </svg>
+                        </div>
+                        <div class="feature-card-title-wrap">
+                            <span class="feature-badge">Image Forensics</span>
+                            <h3 class="feature-heading">Vision Transformer (ViT-B/16)</h3>
+                        </div>
+                    </div>
+
+                    <p class="feature-body-text">
+                        Evaluates photographic imagery using a frozen 12-layer Vision Transformer backbone (85.8M parameters). The model breaks images into 16x16 pixel patches, attending across global visual tokens to expose latent synthesis anomalies, generator grid patterns, and semantic splicing.
+                    </p>
+
+                    <div class="feature-specs-list">
+                        <div class="feature-spec-row">
+                            <span class="spec-name">Production Head</span>
+                            <span class="spec-val">Nonlinear MLP (198,147 params)</span>
+                        </div>
+                        <div class="feature-spec-row">
+                            <span class="spec-name">Rollback Head</span>
+                            <span class="spec-val">Linear Classifier (2,307 params)</span>
+                        </div>
+                        <div class="feature-spec-row">
+                            <span class="spec-name">Feature Embeddings</span>
+                            <span class="spec-val">768-dimensional CLS representation</span>
+                        </div>
+                        <div class="feature-spec-row">
+                            <span class="spec-name">Supported Formats</span>
+                            <span class="spec-val">PNG, JPG, JPEG, WebP</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card-footer">
+                        <span class="feature-tag">ImageNet-1K Pretrained</span>
+                        <span class="feature-tag">Uncalibrated Softmax</span>
+                    </div>
+                </div>
+
+                <!-- Video Forensics Card -->
+                <div class="feature-card feature-card-video">
+                    <div class="feature-card-glow"></div>
+                    <div class="feature-card-header">
+                        <div class="feature-icon-wrapper icon-video-grad">
+                            <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+                                <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/>
+                            </svg>
+                        </div>
+                        <div class="feature-card-title-wrap">
+                            <span class="feature-badge">Video Forensics</span>
+                            <h3 class="feature-heading">EfficientNet-B0 + GRU</h3>
+                        </div>
+                    </div>
+
+                    <p class="feature-body-text">
+                        Detects temporal deepfakes, expression swapping, and boundary incoherence across video streams. Uniformly samples 16 equidistant frames, extracts 1,280-dimensional CNN feature vectors via EfficientNet-B0, and models inter-frame sequence transitions via a Gated Recurrent Unit.
+                    </p>
+
+                    <div class="feature-specs-list">
+                        <div class="feature-spec-row">
+                            <span class="spec-name">Spatial Extractor</span>
+                            <span class="spec-val">EfficientNet-B0 (4.0M params)</span>
+                        </div>
+                        <div class="feature-spec-row">
+                            <span class="spec-name">Temporal Aggregator</span>
+                            <span class="spec-val">GRU (256-d hidden, 1.18M params)</span>
+                        </div>
+                        <div class="feature-spec-row">
+                            <span class="spec-name">Temporal Sampling</span>
+                            <span class="spec-val">16 Equidistant Uniform Frames</span>
+                        </div>
+                        <div class="feature-spec-row">
+                            <span class="spec-name">Supported Formats</span>
+                            <span class="spec-val">MP4, AVI, MOV, WebM</span>
+                        </div>
+                    </div>
+
+                    <div class="feature-card-footer">
+                        <span class="feature-tag">Sequence Modeling</span>
+                        <span class="feature-tag">Temporal Artifact Detection</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three-Class Taxonomy Section -->
+    <section class="landing-section section-alt-bg" id="taxonomy">
+        <div class="section-container">
+            <div class="section-header-center">
+                <span class="section-eyebrow">Rigorous Classification</span>
+                <h2 class="section-title">The Three-Class Forensic Taxonomy</h2>
+                <p class="section-description">
+                    Unlike simplistic binary classifiers that conflate generative synthesis with targeted editing, FalsifyX categorizes digital media into three distinct forensic states.
+                </p>
+            </div>
+
+            <div class="taxonomy-cards-grid">
+                <!-- Class 0: Authentic -->
+                <div class="taxonomy-card taxonomy-real">
+                    <div class="taxonomy-card-top">
+                        <span class="taxonomy-class-id">CLASS 0</span>
+                        <span class="taxonomy-badge-pill badge-real-pill">Authentic</span>
+                    </div>
+                    <h3 class="taxonomy-title">Real (Authentic Media)</h3>
+                    <p class="taxonomy-desc">
+                        Original, camera-captured imagery and video recordings containing organic optical characteristics, sensor pattern noise (PRNU), natural lighting physics, and consistent temporal motion.
+                    </p>
+                    <div class="taxonomy-indicators">
+                        <h4 class="indicators-title">Forensic Signatures</h4>
+                        <ul class="indicators-list">
+                            <li>Continuous physical lighting vectors</li>
+                            <li>Natural sensor noise and Bayer CFA pattern</li>
+                            <li>Consistent anatomical and corneal reflections</li>
+                            <li>Coherent facial micro-expressions</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Class 1: AI-Generated -->
+                <div class="taxonomy-card taxonomy-ai">
+                    <div class="taxonomy-card-top">
+                        <span class="taxonomy-class-id">CLASS 1</span>
+                        <span class="taxonomy-badge-pill badge-ai-pill">AI-Generated</span>
+                    </div>
+                    <h3 class="taxonomy-title">AI-Generated (Fully Synthetic)</h3>
+                    <p class="taxonomy-desc">
+                        Completely synthetic media synthesized from text prompts or random noise via diffusion models (Stable Diffusion, Midjourney, DALL-E) or generative adversarial networks (StyleGAN).
+                    </p>
+                    <div class="taxonomy-indicators">
+                        <h4 class="indicators-title">Forensic Signatures</h4>
+                        <ul class="indicators-list">
+                            <li>Diffusion latent space frequency anomalies</li>
+                            <li>Over-smoothed micro-textures and synthetic hair patterns</li>
+                            <li>Irregular background geometry and asymmetric pupils</li>
+                            <li>Discontinuous pixel autocorrelation patterns</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Class 2: Manipulated -->
+                <div class="taxonomy-card taxonomy-manipulated">
+                    <div class="taxonomy-card-top">
+                        <span class="taxonomy-class-id">CLASS 2</span>
+                        <span class="taxonomy-badge-pill badge-manipulated-pill">Manipulated</span>
+                    </div>
+                    <h3 class="taxonomy-title">Manipulated (Deepfake &amp; Splice)</h3>
+                    <p class="taxonomy-desc">
+                        Authentic base media that has undergone targeted semantic modification, including facial reenactment, deepfake face-swapping (DeepFaceLab, SimSwap), or generative inpainting.
+                    </p>
+                    <div class="taxonomy-indicators">
+                        <h4 class="indicators-title">Forensic Signatures</h4>
+                        <ul class="indicators-list">
+                            <li>Boundary seam blending and resolution mismatch</li>
+                            <li>Temporal inter-frame face jitter and flickering</li>
+                            <li>Unnatural eye-blink rates and gaze misalignment</li>
+                            <li>Localized compression artifact discrepancies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Forensic Workflow Section -->
+    <section class="landing-section" id="workflow">
+        <div class="section-container">
+            <div class="section-header-center">
+                <span class="section-eyebrow">End-to-End Pipeline</span>
+                <h2 class="section-title">How FalsifyX Analyzes Media</h2>
+                <p class="section-description">
+                    Every media asset passes through a rigorous four-stage pipeline ensuring secure execution, invariant deep feature extraction, and transparent confidence reporting.
+                </p>
+            </div>
+
+            <div class="workflow-steps-grid">
+                <!-- Step 1 -->
+                <div class="workflow-step-card">
+                    <div class="step-number-badge">01</div>
+                    <div class="step-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Ingestion &amp; Validation</h3>
+                    <p class="step-desc">
+                        Strict validation checks file headers, sanitized extensions (PNG, JPG, WebP, MP4, AVI, MOV), and zero-byte boundaries. Computes SHA-256 for cryptographic tracking.
+                    </p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="workflow-step-card">
+                    <div class="step-number-badge">02</div>
+                    <div class="step-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                            <line x1="6" y1="6" x2="6.01" y2="6"/>
+                            <line x1="6" y1="18" x2="6.01" y2="18"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Neural Feature Extraction</h3>
+                    <p class="step-desc">
+                        Media is fed into frozen pretrained ImageNet-1K backbones. Images generate 768-d CLS tokens via ViT-B/16; videos generate 16x 1,280-d spatial representations via EfficientNet-B0.
+                    </p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="workflow-step-card">
+                    <div class="step-number-badge">03</div>
+                    <div class="step-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Classification Inference</h3>
+                    <p class="step-desc">
+                        Custom trained heads compute class logits. The Image MLP applies LayerNorm and GELU non-linearities; the Video GRU models temporal frame transitions to detect temporal flickering.
+                    </p>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="workflow-step-card">
+                    <div class="step-number-badge">04</div>
+                    <div class="step-icon-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                    <h3 class="step-title">Forensic Reporting</h3>
+                    <p class="step-desc">
+                        Softmax normalization yields probabilities for Real, AI-generated, and Manipulated classes. Displays exact latencies, architecture metadata, and uncalibrated confidence labeling.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Engineering Principles / Highlights -->
+    <section class="landing-section section-alt-bg">
+        <div class="section-container">
+            <div class="section-header-center">
+                <span class="section-eyebrow">System Architecture</span>
+                <h2 class="section-title">Engineered for Transparency &amp; Reliability</h2>
+                <p class="section-description">
+                    Built upon solid deep learning principles with verifiable, deterministic benchmarks and audited checkpoints.
+                </p>
+            </div>
+
+            <div class="principles-grid">
+                <div class="principle-card">
+                    <div class="principle-icon">🔒</div>
+                    <h3 class="principle-title">Local CPU Inference</h3>
+                    <p class="principle-desc">Zero cloud dependency. All neural operations execute locally in Python 3.11 with CPU-optimized PyTorch wheels, safeguarding privacy.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">🛡</div>
+                    <h3 class="principle-title">Audited Checkpoints</h3>
+                    <p class="principle-desc">Every model weight file is cryptographically verified with SHA-256 integrity checks prior to pipeline dispatch, preventing state corruption.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">⚖</div>
+                    <h3 class="principle-title">Zero-Code Rollback</h3>
+                    <p class="principle-desc">Switch seamlessly between the production nonlinear MLP image head and historical Phase 9B Linear head via a single environment variable.</p>
+                </div>
+
+                <div class="principle-card">
+                    <div class="principle-icon">📊</div>
+                    <h3 class="principle-title">Uncalibrated Transparency</h3>
+                    <p class="principle-desc">Softmax probabilities are truthfully declared as uncalibrated model confidences, maintaining scientific integrity for examiners.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-Footer Action Banner -->
+    <section class="action-banner-section">
+        <div class="section-container">
+            <div class="action-banner-card">
+                <div class="banner-glow" aria-hidden="true"></div>
+                <div class="banner-content">
+                    <h2 class="banner-title">Ready to verify digital content authenticity?</h2>
+                    <p class="banner-subtitle">
+                        Launch the FalsifyX detection portal to inspect images and video sequences with deep learning neural forensics.
+                    </p>
+                    <div class="banner-actions">
+                        {% if session.user_id %}
+                        <a href="{{ url_for('main.dashboard') }}" class="btn-hero-primary">
+                            <span>Open Detection Lab</span>
+                            <svg class="btn-arrow-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('main.login', next=url_for('main.dashboard')) }}" class="btn-hero-primary">
+                            <span>Sign In to Detection Lab</span>
+                            <svg class="btn-arrow-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18">
+                                <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                            </svg>
+                        </a>
+                        <a href="{{ url_for('main.register') }}" class="btn-hero-secondary">
+                            <span>Create Free Account</span>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
+{% endblock %}
+

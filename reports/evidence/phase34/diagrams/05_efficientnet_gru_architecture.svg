@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900" style="background:#0b1120; font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <marker id="arr5" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <!-- Title & Subtitle -->
+  <text x="700" y="45" text-anchor="middle" fill="#f8fafc" font-size="24" font-weight="700">FalsifyX — EfficientNet-B0 + 2-Layer GRU Architecture</text>
+  <text x="700" y="72" text-anchor="middle" fill="#94a3b8" font-size="14">Spatial-Temporal Video Deepfake Detection: 4,007,548 Frozen Backbone + 1,576,707 Trained Parameters (Total: 5,584,255)</text>
+
+  <!-- Left: Spatial Feature Extractor -->
+  <g transform="translate(60, 95)">
+    <rect width="600" height="755" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect width="600" height="38" rx="12" fill="#0f172a"/>
+    <rect y="20" width="600" height="18" fill="#0f172a"/>
+    <text x="25" y="25" fill="#38bdf8" font-size="13" font-weight="700" letter-spacing="1">1. SPATIAL FEATURE EXTRACTOR: EFFICIENTNET-B0 (FROZEN)</text>
+
+    <!-- Video Sampling Input -->
+    <rect x="25" y="55" width="550" height="115" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+    <text x="45" y="80" fill="#f8fafc" font-size="13" font-weight="600">Video Ingestion &amp; Uniform Frame Sampling</text>
+    <text x="45" y="102" fill="#94a3b8" font-size="11">• Input Stream: Arbitrary duration video container (.mp4, .avi, .mov, .webm)</text>
+    <text x="45" y="122" fill="#34d399" font-size="11">• 16 Equidistant Frames extracted via OpenCV VideoCapture</text>
+    <text x="45" y="142" fill="#94a3b8" font-size="11">• Normalization: Resize to 224×224 RGB, ImageNet Mean/Std Normalization</text>
+    <text x="45" y="160" fill="#64748b" font-size="10">Batch Tensor Shape: [16, 3, 224, 224] (Sequential Frame Input)</text>
+
+    <!-- MBConv Architecture Details -->
+    <rect x="25" y="185" width="550" height="235" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+    <text x="45" y="210" fill="#38bdf8" font-size="13" font-weight="700">EfficientNet-B0 Compound Scaling Stages (Frozen: 4,007,548 params)</text>
+    <text x="45" y="233" fill="#94a3b8" font-size="11">• Stage 1: Conv3x3 (3 → 32) • MBConv1, k3x3 (32 → 16)</text>
+    <text x="45" y="253" fill="#94a3b8" font-size="11">• Stage 2: MBConv6, k3x3 (16 → 24, stride 2)</text>
+    <text x="45" y="273" fill="#94a3b8" font-size="11">• Stage 3: MBConv6, k5x5 (24 → 40, stride 2)</text>
+    <text x="45" y="293" fill="#94a3b8" font-size="11">• Stage 4: MBConv6, k3x3 (40 → 80, stride 2)</text>
+    <text x="45" y="313" fill="#94a3b8" font-size="11">• Stage 5: MBConv6, k5x5 (80 → 112)</text>
+    <text x="45" y="333" fill="#94a3b8" font-size="11">• Stage 6: MBConv6, k5x5 (112 → 192, stride 2)</text>
+    <text x="45" y="353" fill="#94a3b8" font-size="11">• Stage 7: MBConv6, k3x3 (192 → 320) • Conv1x1 (320 → 1280)</text>
+    <text x="45" y="375" fill="#34d399" font-size="11">• Squeeze-and-Excitation (SE) Attention in every MBConv block</text>
+    <text x="45" y="395" fill="#64748b" font-size="10">Captures micro-textures, boundary warps, blending artifacts &amp; facial seams</text>
+    <text x="45" y="412" fill="#fbbf24" font-size="10">All 4,007,548 backbone parameters strictly frozen (requires_grad = False)</text>
+
+    <!-- Global Average Pooling -->
+    <rect x="25" y="435" width="550" height="90" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+    <text x="45" y="460" fill="#f8fafc" font-size="13" font-weight="600">Adaptive Global Average Pooling</text>
+    <text x="45" y="483" fill="#94a3b8" font-size="11">• Spatial pooling across 7×7 activation grid: nn.AdaptiveAvgPool2d((1, 1))</text>
+    <text x="45" y="503" fill="#34d399" font-size="11">• Per-frame embedding vector: f_t ∈ ℝ^1280 (1280-dimensional feature rep)</text>
+    <text x="45" y="518" fill="#64748b" font-size="10">Transforms [16, 1280, 7, 7] feature maps into [16, 1280] frame vectors</text>
+
+    <!-- Sequential Output -->
+    <rect x="25" y="540" width="550" height="195" rx="8" fill="#0369a1" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="300" y="570" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">16-Frame Temporal Feature Sequence</text>
+    <text x="300" y="595" text-anchor="middle" fill="#e0f2fe" font-size="13">S = [f_1, f_2, ..., f_16] ∈ ℝ^(1 × 16 × 1280)</text>
+    <text x="300" y="625" text-anchor="middle" fill="#bae6fd" font-size="11">Precomputed &amp; Cached in efficientnet_b0_features.pt (51.61 MB)</text>
+    <text x="300" y="650" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">Zero fine-tuning of spatial weights ensures zero gradient degradation</text>
+    <text x="300" y="680" text-anchor="middle" fill="#fed7aa" font-size="11">Spatial Feature Dimension: 1,280 channels per sampled timestamp</text>
+    <text x="300" y="705" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="600">Backbone Status: 100% Frozen (4,007,548 params, 0 trainable)</text>
+  </g>
+
+  <!-- Center Arrow connecting Spatial to Temporal -->
+  <line x1="660" y1="465" x2="720" y2="465" stroke="#c084fc" stroke-width="3" marker-end="url(#arr5)"/>
+  <text x="690" y="450" text-anchor="middle" fill="#c084fc" font-size="11" font-weight="600">[16, 1280]</text>
+
+  <!-- Right: Temporal Aggregator & Head -->
+  <g transform="translate(730, 95)">
+    <rect width="610" height="755" rx="12" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+    <rect width="610" height="38" rx="12" fill="#0f172a"/>
+    <rect y="20" width="610" height="18" fill="#0f172a"/>
+    <text x="25" y="25" fill="#c084fc" font-size="13" font-weight="700" letter-spacing="1">2. TEMPORAL AGGREGATOR &amp; HEAD (1,576,707 TRAINED PARAMS)</text>
+
+    <!-- GRU Layer 0 -->
+    <rect x="30" y="55" width="550" height="108" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="50" y="78" fill="#f8fafc" font-size="13" font-weight="600">Unidirectional GRU — Layer 0 (Hidden Dim = 256)</text>
+    <text x="50" y="99" fill="#c084fc" font-size="12" font-weight="700">nn.GRU(input_size=1280, hidden_size=256, num_layers=2, batch_first=True)</text>
+    <text x="50" y="119" fill="#94a3b8" font-size="11">• Direction: Unidirectional (forward sequence modeling: t = 1 → 16)</text>
+    <text x="50" y="137" fill="#34d399" font-size="11">• Layer 0 Input: [16, 1280] → Hidden State Output: [16, 256]</text>
+    <text x="50" y="153" fill="#fbbf24" font-size="10">Layer 0 Params: 3 × (1280×256 + 256×256 + 256 + 256) = 1,181,184 parameters</text>
+
+    <!-- GRU Layer 1 -->
+    <rect x="30" y="173" width="550" height="108" rx="8" fill="#0f172a" stroke="#c084fc" stroke-width="1"/>
+    <text x="50" y="196" fill="#f8fafc" font-size="13" font-weight="600">Unidirectional GRU — Layer 1 (Hidden Dim = 256, Dropout = 0.2)</text>
+    <text x="50" y="217" fill="#c084fc" font-size="12" font-weight="700">Stacked Layer 1 (input_size=256, hidden_size=256, dropout=0.2)</text>
+    <text x="50" y="237" fill="#94a3b8" font-size="11">• Inter-layer regularization: nn.Dropout(p=0.2) applied between layers</text>
+    <text x="50" y="255" fill="#34d399" font-size="11">• Layer 1 Input: [16, 256] → Recurrent Hidden Sequence H ∈ ℝ^(16 × 256)</text>
+    <text x="50" y="271" fill="#fbbf24" font-size="10">Layer 1 Params: 3 × (256×256 + 256×256 + 256 + 256) = 394,752 parameters</text>
+
+    <!-- Total GRU Parameters Subtotal Callout -->
+    <rect x="30" y="291" width="550" height="34" rx="6" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+    <text x="305" y="313" text-anchor="middle" fill="#c7d2fe" font-size="11" font-weight="700">Total GRU Parameters: 1,181,184 (L0) + 394,752 (L1) = 1,575,936 parameters</text>
+
+    <!-- Temporal Pooling -->
+    <rect x="30" y="335" width="550" height="78" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+    <text x="50" y="357" fill="#f8fafc" font-size="13" font-weight="600">Temporal Terminal State Pooling</text>
+    <text x="50" y="377" fill="#c084fc" font-size="12" font-weight="700">gru_out[:, -1, :] (Extracts final timestep t=16 state)</text>
+    <text x="50" y="396" fill="#34d399" font-size="11">• Aggregates entire temporal trajectory into compact vector: h_temporal ∈ ℝ^256</text>
+
+    <!-- Linear Head -->
+    <rect x="30" y="423" width="550" height="98" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1"/>
+    <text x="50" y="445" fill="#f8fafc" font-size="13" font-weight="600">Classification Head &amp; Temperature Scaling</text>
+    <text x="50" y="466" fill="#34d399" font-size="12" font-weight="700">nn.Sequential(nn.Dropout(p=0.2), nn.Linear(in_features=256, out_features=3))</text>
+    <text x="50" y="486" fill="#94a3b8" font-size="11">• Linear(256, 3): Weights [3, 256] (768) + Bias [3] (3) = 771 parameters</text>
+    <text x="50" y="504" fill="#fbbf24" font-size="10">• Temperature Scaling: T = 1.0 (Naturally well-calibrated; unscaled logits)</text>
+
+    <!-- Verified Performance Callout & Full Ledger -->
+    <rect x="30" y="531" width="550" height="204" rx="8" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+    <text x="50" y="554" fill="#34d399" font-size="13" font-weight="700">Verified Empirical Evaluation &amp; Parameter Ledger (Phase 32 / 34A):</text>
+    <text x="50" y="576" fill="#f8fafc" font-size="11">• Backbone Parameters (Frozen): 4,007,548 params (EfficientNet-B0)</text>
+    <text x="50" y="594" fill="#f8fafc" font-size="11">• Trained Temporal Parameters: 1,576,707 params (1,575,936 GRU + 771 Head)</text>
+    <text x="50" y="612" fill="#38bdf8" font-size="12" font-weight="700">• Total Model Parameters: 4,007,548 + 1,576,707 = 5,584,255 parameters</text>
+    <text x="50" y="632" fill="#cbd5e1" font-size="11">• Canonical Test Accuracy (300 videos): 92.00% (276 / 300 correct)</text>
+    <text x="50" y="650" fill="#cbd5e1" font-size="11">• Macro Metrics: Precision: 91.94% | Recall: 92.00% | Macro F1: 91.94%</text>
+    <text x="50" y="668" fill="#cbd5e1" font-size="11">• ROC-AUC: 0.9818 | Multi-class ECE: 0.081 | Video Inference Latency: ~4.5s</text>
+    <text x="50" y="688" fill="#64748b" font-size="10">• Checkpoint: models/trained/phase9b/video/best_video_temporal.pth (18.1 MB)</text>
+    <text x="50" y="704" fill="#64748b" font-size="10">• SHA-256: 335287bdcd368ee81661bd6446b191a0b4c01d8ee3f3dd0d73823a651717aee6</text>
+    <text x="50" y="720" fill="#34d399" font-size="10" font-weight="600">• State Dict: Exactly 10 parameter tensors (0 reverse direction tensors)</text>
+  </g>
+</svg>

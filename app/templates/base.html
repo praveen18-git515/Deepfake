@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="FalsifyX — Advanced Deep Learning Forensic Analysis for Synthetic and Manipulated Media Detection">
+    <title>{% block title %}FalsifyX — AI Content & DeepFake Detection{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body data-user-id="{{ session.user_id or '' }}" data-username="{{ session.username or '' }}">
+    <!-- Top Navigation Header -->
+    <header class="site-header">
+        <nav class="navbar" aria-label="Main Navigation">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <a href="{{ url_for('main.landing') }}" class="navbar-logo" title="FalsifyX Home">
+                        <div class="logo-shield-small">
+                            <div class="shield-inner-small">
+                                <div class="shield-icon-small"></div>
+                            </div>
+                        </div>
+                        <span class="logo-text">FalsifyX</span>
+                    </a>
+                    <span class="brand-pill">AI Forensics</span>
+                </div>
+
+                <!-- Desktop Navigation Links -->
+                <div class="nav-links" id="navLinks">
+                    <a href="{{ url_for('main.landing') }}#overview" class="nav-link">Overview</a>
+                    <a href="{{ url_for('main.landing') }}#features" class="nav-link">Features</a>
+                    <a href="{{ url_for('main.landing') }}#workflow" class="nav-link">Workflow</a>
+                    <a href="{{ url_for('main.landing') }}#taxonomy" class="nav-link">Taxonomy</a>
+                    {% if session.user_id %}
+                    <a href="{{ url_for('main.dashboard') }}" class="nav-link nav-link-highlight">Detection Lab</a>
+                    <a href="{{ url_for('main.history_page') }}" class="nav-link">History</a>
+                    {% endif %}
+                </div>
+
+                <!-- Navigation Controls (Right) -->
+                <div class="nav-actions">
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
+                        <span class="theme-icon light-icon" aria-hidden="true">☀</span>
+                        <span class="theme-icon dark-icon" aria-hidden="true">☾</span>
+                    </button>
+
+                    {% if session.user_id %}
+                    <div class="user-profile-menu">
+                        <span class="user-badge" title="Logged in user">
+                            <span class="user-status-dot"></span>
+                            <span class="username-display">{{ session.username }}</span>
+                        </span>
+                        <a href="{{ url_for('main.logout') }}" class="btn-logout" title="Sign out of FalsifyX">Sign Out</a>
+                    </div>
+                    {% else %}
+                    <div class="auth-action-buttons">
+                        <a href="{{ url_for('main.login') }}" class="btn-nav-primary">Sign In</a>
+                    </div>
+                    {% endif %}
+
+                    <!-- Mobile Menu Hamburger -->
+                    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+                        <span class="hamburger-bar"></span>
+                        <span class="hamburger-bar"></span>
+                        <span class="hamburger-bar"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Navigation Drawer -->
+            <div class="mobile-nav-drawer" id="mobileNavDrawer">
+                <a href="{{ url_for('main.landing') }}#overview" class="mobile-nav-link">Overview</a>
+                <a href="{{ url_for('main.landing') }}#features" class="mobile-nav-link">Features</a>
+                <a href="{{ url_for('main.landing') }}#workflow" class="mobile-nav-link">Workflow</a>
+                <a href="{{ url_for('main.landing') }}#taxonomy" class="mobile-nav-link">Taxonomy</a>
+                {% if session.user_id %}
+                <a href="{{ url_for('main.dashboard') }}" class="mobile-nav-link mobile-nav-highlight">Detection Lab</a>
+                <a href="{{ url_for('main.history_page') }}" class="mobile-nav-link">History</a>
+                <a href="{{ url_for('main.logout') }}" class="mobile-nav-link mobile-nav-logout">Sign Out ({{ session.username }})</a>
+                {% else %}
+                <a href="{{ url_for('main.login', next=url_for('main.dashboard')) }}" class="mobile-nav-link mobile-nav-highlight">Sign In to Detection Lab</a>
+                {% endif %}
+            </div>
+        </nav>
+    </header>
+
+    <!-- Subtle Ambient Background Layers -->
+    <div class="ambient-glow glow-top" aria-hidden="true"></div>
+    <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
+    <div class="grid-bg" aria-hidden="true"></div>
+
+    <!-- Main Content Container -->
+    <main class="page-main-container">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Professional SaaS Footer -->
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand-col">
+                    <div class="footer-logo">
+                        <div class="logo-shield-small">
+                            <div class="shield-inner-small">
+                                <div class="shield-icon-small"></div>
+                            </div>
+                        </div>
+                        <span class="logo-text">FalsifyX</span>
+                    </div>
+                    <p class="footer-tagline">
+                        Next-generation neural forensics for digital media authentication. Detecting synthetic generation and manipulation using transfer-learned Vision Transformers and recurrent temporal networks.
+                    </p>
+                    <div class="system-status-indicator">
+                        <span class="status-pulse-dot"></span>
+                        <span>Neural Inference Engines: Online</span>
+                    </div>
+                </div>
+
+                <!-- Navigation Links Column -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Platform</h4>
+                    <ul class="footer-links">
+                        <li><a href="{{ url_for('main.landing') }}#overview">Overview</a></li>
+                        <li><a href="{{ url_for('main.landing') }}#features">Deep Learning Models</a></li>
+                        <li><a href="{{ url_for('main.landing') }}#workflow">Forensic Pipeline</a></li>
+                        <li><a href="{{ url_for('main.landing') }}#taxonomy">Three-Class Taxonomy</a></li>
+                        <li><a href="{{ url_for('main.dashboard') }}">Detection Lab</a></li>
+                    </ul>
+                </div>
+
+                <!-- Architecture Specifications Column -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Neural Specs</h4>
+                    <ul class="footer-specs">
+                        <li><strong>Image Backbone:</strong> ViT-B/16 (768-d CLS)</li>
+                        <li><strong>Image Head:</strong> Nonlinear MLP Head</li>
+                        <li><strong>Video Backbone:</strong> EfficientNet-B0</li>
+                        <li><strong>Temporal Unit:</strong> GRU (256-d, 16 frames)</li>
+                        <li><strong>Execution:</strong> CPU / PyTorch 2.15+</li>
+                    </ul>
+                </div>
+
+                <!-- Academic Disclosure Column -->
+                <div class="footer-col">
+                    <h4 class="footer-heading">Project Info</h4>
+                    <p class="footer-text-muted">
+                        MCA 1st Year Capstone Project. Designed for academic research, forensic demonstration, and machine learning evaluation.
+                    </p>
+                    <p class="footer-disclaimer">
+                        <strong>Disclaimer:</strong> Model predictions use uncalibrated confidence distributions. Results reflect experimental forensic indicators and should not be used as sole proof in legal contexts.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Footer Bottom Bar -->
+            <div class="footer-bottom-bar">
+                <div class="footer-copyright">
+                    &copy; 2026 FalsifyX • AI Content & DeepFake Detection System. All rights reserved.
+                </div>
+                <div class="footer-meta-tags">
+                    <span class="footer-pill">PyTorch 2.15</span>
+                    <span class="footer-pill">TorchVision 0.29</span>
+                    <span class="footer-pill">Flask 3.1</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+actual_class,pred_Real,pred_AI_generated,pred_Manipulated
+Real,87,8,5
+AI-generated,9,90,1
+Manipulated,0,1,99
